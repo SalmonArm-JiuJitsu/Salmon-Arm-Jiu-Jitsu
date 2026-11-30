@@ -38,22 +38,6 @@ document.querySelector(".contact-button").addEventListener("click", () => {
 
 
 
-// Home Icon Disappear On Scoll
-
-window.addEventListener('scroll', function() {	
-
-	const icon = document.querySelector(".icon");
-
-	if (window.scrollY > 60) {
-		icon.classList.add("disappear");
-	}
-	else {
-		icon.classList.remove("disappear");
-	}
-   });
-
-
-
 // Trial Choice (Adult & Youth)
 		
 function showForm(type) {
