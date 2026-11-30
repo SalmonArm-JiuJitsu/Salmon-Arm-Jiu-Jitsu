@@ -78,10 +78,28 @@
 		line-height: 40px;
 	}
 
-		@media screen and (max-width: 400px) {
+		/* phones + small tablets: fit the screen, smaller text, banner grows with its content */
+		@media screen and (max-width: 600px) {
+			.banner {
+				width: 100vw;
+				margin-left: calc(50% - 50vw);
+				height: auto;
+				min-height: 50vh;
+				padding: 40px 0;
+			}
+
+			/* overlay follows the banner's size instead of a fixed 50vh */
+			.banner::after {
+				top: 0;
+				left: 0;
+				width: 100%;
+				height: 100%;
+			}
+
 			.banner p {
-				line-height: 30px;
-				padding: 25px 30px 0 30px;
+				padding: 14px 24px 0;
+				font-size: 13pt;
+				line-height: 1.6;
 			}
 		}
 
