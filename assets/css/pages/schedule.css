@@ -1,0 +1,303 @@
+/* ==========================================================
+   SCHEDULE PAGE (schedule.html + assets/js/schedule.js)
+
+   CONTENTS
+   1. Page + "New here?" note
+   2. Filter dropdown
+   3. Week controls
+   4. Week grid + class blocks
+   5. Holiday closures
+   6. Booking popup (built by schedule.js)
+   ========================================================== */
+
+
+/* ==========================================================
+   1. Page + "New here?" note
+   ========================================================== */
+
+.schedule {
+	margin: 0 auto;
+	max-width: 1400px;
+}
+
+.schedule-note {
+	background: var(--blue);
+	color: #fff;
+	text-align: center;
+	margin: 0 0 16px;
+	padding: 16px 20px;
+	border-radius: 12px;
+	box-shadow: 0 4px 14px rgba(30, 79, 216, 0.35);
+}
+
+	.schedule-note-title {
+		font-family: "Barlow Semi Condensed", sans-serif;
+		font-weight: 700;
+		font-size: 26px;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		line-height: 1.15;
+	}
+
+	.schedule-note-text {
+		font-weight: 600;
+		font-size: 17px;
+		line-height: 1.3;
+	}
+
+		.schedule-note-text strong {
+			text-decoration: underline;
+			text-underline-offset: 3px;
+		}
+
+/* the week is drawn by schedule.js inside this */
+.schedule-app {
+	font-family: Arial, sans-serif;
+}
+
+	/* week arrows (buttons created by schedule.js) */
+	.schedule-app button,
+	.schedule-filter-dropdown button {
+		padding: 9px 12px;
+		background-color: #fff;
+		border: solid 2px #d3d3d3;
+		border-radius: 6px;
+		cursor: pointer;
+		font-weight: 600;
+	}
+
+		.schedule-app button:hover,
+		.schedule-app button:active,
+		.schedule-filter-dropdown button:hover,
+		.schedule-filter-dropdown button:active {
+			background-color: var(--blue);
+			border-color: var(--blue);
+			box-shadow: none;
+			outline: none;
+		}
+
+	.schedule-app i,
+	.schedule-filter-dropdown i {
+		background: none;
+		padding: 13px 11px 11px 13px;
+		width: 16pt;
+		height: 16pt;
+		display: flex;
+		justify-content: center;
+		transition: none;
+	}
+
+		.schedule-app button:hover i,
+		.schedule-filter-dropdown button:hover i {
+			color: #eee;
+		}
+
+
+/* ==========================================================
+   2. Filter dropdown
+   ========================================================== */
+
+.schedule-filter-dropdown {
+	position: relative;
+	display: flex;
+	justify-content: flex-end;
+	margin-bottom: 15px;
+}
+
+	/* filter icon button */
+	.schedule-filter-dropdown button {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+	}
+
+.schedule-filter-menu {
+	position: absolute;
+	top: 100%;
+	right: 0;
+	margin-top: 6px;
+	min-width: 180px;
+	padding: 10px 0;
+	background: #eee;
+	border-radius: 8px;
+	box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+	z-index: 10;
+}
+
+	.schedule-filter-menu.hidden {
+		display: none;
+	}
+
+	.schedule-filter-menu [data-filter] {
+		padding: 10px 15px;
+		cursor: pointer;
+		font-size: 10pt;
+	}
+
+		.schedule-filter-menu [data-filter]:hover {
+			background: var(--sky);
+		}
+
+
+/* ==========================================================
+   3. Week controls
+   ========================================================== */
+
+.controls {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: 15px;
+}
+
+.week-label {
+	flex-grow: 1;
+	text-align: center;
+	font-weight: bold;
+	font-size: 13.2pt;
+}
+
+
+/* ==========================================================
+   4. Week grid + class blocks
+   ========================================================== */
+
+.week-row {
+	display: grid;
+	grid-template-columns: repeat(7, 1fr);
+	gap: 10px;
+	text-align: center;
+}
+
+	@media screen and (max-width: 900px) {
+		.week-row {
+			grid-template-columns: 1fr;
+			gap: 30px;
+		}
+	}
+
+.day-column {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	padding: 10px;
+	min-height: 150px;
+	background: var(--border);
+	border-radius: 8px;
+	box-sizing: border-box;
+}
+
+	@media screen and (max-width: 900px) {
+		.day-column {
+			gap: 20px;
+		}
+	}
+
+	.day-column h3 {
+		margin: 0;
+		font-size: 1rem;
+		color: var(--ink);
+	}
+
+	/* the date only shows on mobile, next to the day name */
+	.day-date {
+		display: none;
+	}
+
+	@media screen and (max-width: 900px) {
+		.day-header {
+			display: flex;
+			justify-content: center;
+			align-items: baseline;
+			gap: 8px;
+		}
+
+		.day-date {
+			display: inline;
+			font-size: 0.9rem;
+			font-weight: normal;
+			opacity: 0.8;
+		}
+	}
+
+/* background and text color are set inline from PROGRAMS in schedule.js */
+.class-block {
+	padding: 10px;
+	border-radius: 6px;
+	font-size: 10.8pt;
+}
+
+	.class-time {
+		font-weight: bold;
+		margin-bottom: 2px;
+	}
+
+	.no-booking-yet {
+		margin-top: 4px;
+		font-size: 9.6pt;
+		color: #e53935;
+		font-weight: bold;
+	}
+
+	/* "Book Free Trial" link inside a class block */
+	.schedule-button {
+		display: inline-block;
+		margin-top: 4px;
+		padding: 4px 8px;
+		font-size: 9.6pt;
+		font-weight: bold;
+		color: #000;
+		border-radius: 4px;
+		text-decoration: none;
+		background-color: rgba(255, 255, 255, 0.7);
+	}
+
+		.schedule-button:hover {
+			background-color: #fff;
+			color: #202020;
+		}
+
+
+/* ==========================================================
+   5. Holiday closures
+   ========================================================== */
+
+.holiday-title {
+	padding: 0;
+	margin: 100px 0 40px 0;
+}
+
+.holiday-list {
+	max-width: 800px;
+	margin: 40px auto 0;
+	background: var(--border);
+	border-radius: 12px;
+	overflow: hidden;
+}
+
+	.holiday-row {
+		display: flex;
+		align-items: center;
+		gap: 20px;
+		padding: 22px 30px;
+		border-bottom: 1px solid rgba(0, 0, 255, 0.08);
+	}
+
+		.holiday-row:last-child {
+			border-bottom: none;
+		}
+
+		.holiday-row span {
+			font-size: 16pt;
+			letter-spacing: 1px;
+		}
+
+	.holiday-list i {
+		background: none;
+		color: var(--cyan);
+		font-size: 22pt;
+		width: 30px;
+		height: 30px;
+		padding: 0;
+		margin-right: 10px;
+	}
