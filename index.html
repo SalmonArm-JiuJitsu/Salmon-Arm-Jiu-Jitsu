@@ -15,8 +15,13 @@
 		<title>Salmon Arm Jiu-Jitsu | Home</title>
 		<meta charset = "utf-8" />
         <meta name = "viewport" content = "width = device-width, initial-scale = 1, user-scalable = yes" />
+		<link rel = "stylesheet" href = "assets/fonts/fontawesome-pro/css/all.min.css" />
 		<link rel = "stylesheet" href = "assets/css/style.css" />
-    	<!--  <link rel = "stylesheet" href = "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity = "sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin = "anonymous" referrerpolicy = "no-referrer" />-->
+		<link rel = "stylesheet" href = "assets/css/pages/home.css" />
+		<link rel = "stylesheet" href = "assets/css/booking.css" />
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,900&display=swap">
 	</head>
 
 	<body style = "visibility: hidden;">
@@ -26,162 +31,290 @@
 					<a href = "index.html"><img class = "logo" src = "images/logo/logo.svg"></a>
 					
 					<ul class = "menu">
-						<li class = "close"><a><i class = "fa-solid fa-times style4"></i></a></li>
+						<li class = "close"><a><i class = "fa-solid fa-times"></i></a></li>
 						<li><a href = "schedule.html" class = "menu-link">Schedule</a></li>
 						<li><a href = "programs.html" class = "menu-link">Programs</a></li>
-						<li><a href = "trial.html" class = "menu-link">Free Trial</a></li>
+						<li><a href = "trial.html" class = "menu-link">Get Started</a></li>
 						<li><a href = "about.html" class = "menu-link">About</a></li>
 						<a class = "contact-button" href = "#footer">Contact</a>
 					</ul>
 
-					<a href = "#footer"><button class = "style4">Contact</button></a>
+					<a href = "#footer"><button>Contact</button></a>
 					<a class = "burger">&#9776;</a>
 				</nav>
 			</header>
 
 
-        <!-- Home -->
-			<div class = "home">
-
-				<div class = "content">
-
-					<!-- Title -->
-						<div class = "title">
-							<img class = "desktop" src = "images/index/bannerExo.svg" />
-							<img class = "mobile" src = "images/index/bannerMobileExo.svg" />
-						</div>
-
-					<!-- Current Season Info -->
-						<div class = "current-season">
-
-							<!-- Column 1 -->
-								<div>
-									<div class = "current-season-info">
-							
-										<div class = "season-title">
-											<h2>FALL SEASON</h2>
-											<p>SEP 7 - JAN 31</p>
-											<p class = "subtext">REGISTRATION OPEN</p>
-										</div>
-							
-									</div>
-							
-							
-									<div class = "divider"></div>
-							
-							
-									<div>
-										<div class = "current-season-details">
-											<i class = "fa-regular fa-clock"></i>
-											<p>Classes Mon - Fri</p>
-										</div>
-							
-										<div class = "current-season-details">
-											<i class = "fa-regular fa-user-check"></i>
-											<p>Beginner Friendly</p>
-										</div>
-							
-										<div class = "current-season-details">
-											<i class = "fa-regular fa-calendar-check"></i>
-											<p>Weekends (Ages 10+)</p>
-										</div>
-							
-									</div>
-							
-								</div>
-						
-							<div class = "mobile-divider"></div>
-						
-							<!-- Column 2 -->
-								<div>
-									<div class = "get-started">
-										<h2>GET STARTED</h2>
-										<p>New to our gym? Start with a trial class</p>
-									</div>
-							
-									<div class = "trial-buttons">
-							
-										<a href = "adult-request.html">
-											<i class = "fa-regular fa-user"></i>
-											<div>
-												<p>Adult</p>
-												<p>Myself</p>
-											</div>
-										</a>
-							
-										<a href = "youth-request.html">
-											<i class = "fa-regular fa-family"></i>
-											<div>
-												<p>Child</p>
-												<p>Parent / Guardian</p>
-											</div>
-										</a>
-							
-									</div>	
-
-								</div>
-
-							<!-- Column 3 -->
-								<div class = "registration-cta">
-
-									<h3>ALREADY TRIED A CLASS?</h3>
-								
-									<p>Contact us for your registration link</p>
-								
-									<a href = "#footer">CONTACT US →</a>
-								
-								</div>
-
-						</div>
-					
-				</div>
-
+			<!-- Deal Banner -->
+			<div class = "deal-strip">
+				<p><strong>2 months free</strong> Train free in Dec &amp; Jan when you register for Winter season</p>
 			</div>
+			
+
+			<!-- Home -->
+				<section class = "home">
+					<div class = "home-photo-wrap">
+						<img class = "home-photo" src = "images/index/home.jpg" width = "1080" height = "1910" fetchpriority = "high" />
+					</div>
+	
+					<div class = "container">
+						<div class = "home-content">
+							<p class = "home-eyebrow">Jiu-Jitsu &bull; Wrestling &bull; MMA</p>
+							<h1>Winter <span>Season</span></h1>
+							<p class = "home-dates">Feb 1 - Jun 30</p>
+							<button type = "button" data-trial-open>Start Now &rarr;</button>
+							<p class = "home-note">Starts with a free trial. Questions? <a href = "#footer">Contact us</a></p>
+						</div>
+					</div>
+				</section>
+
+	
+			<!-- Main -->
+				<main class = "main--flush">	
+	
+					<!-- Classes -->
+						<section class = "section">
+							<div class = "container">
+							
+	
+								<div class = "class-grid">
+	
+									<article class = "class-card">
+										<img class = "class-card-photo" src = "images/index/youth.jpg" loading = "lazy" />
+										<div class = "class-card-body">
+											<div class = "class-card-header">
+												<h3>Youth</h3>
+												<span class = "class-card-age">Ages 6-13</span>
+											</div>
+											<ul class = "class-card-times">
+												<li><span>Jiu-Jitsu</span><strong>Mon-Fri &bull; 5-6 pm</strong></li>
+												<li><span>Open Mat <small>(Ages 10+)</small></span><strong>Sat &amp; Sun &bull; 10:30 am</strong></li>
+											</ul>
+										</div>
+									</article>
+	
+									<article class = "class-card">
+										<img class = "class-card-photo" src = "images/index/adults.jpg" loading = "lazy" />
+										<div class = "class-card-body">
+											<div class = "class-card-header">
+												<h3>Adults</h3>
+												<span class = "class-card-age">Ages 14+</span>
+											</div>
+											<ul class = "class-card-times">
+												<li><span>Jiu-Jitsu</span><strong>Mon-Fri &bull; 6-7:15 pm</strong></li>
+												<li><span>MMA</span><strong>Mon-Fri &bull; 7:15-8:15 pm</strong></li>
+												<li><span>Open Mat</span><strong>Sat &amp; Sun &bull; 10:30 am</strong></li>
+											</ul>
+										</div>
+									</article>
+	
+								</div>
+							</div>
+						</section>
+	
+	
+					<!-- Why Train Here -->
+						<section class = "section section--flush-top">
+							<div class = "container">
+	
+								<div class = "why-grid">
+	
+									<div class = "why-card">
+										<span class = "why-icon"><i class = "fa-solid fa-calendar-days"></i></span>
+										<h3>7 Days a Week</h3>
+										<p>More chances to train around work &amp; family.</p>
+									</div>
+	
+									<div class = "why-card">
+										<span class = "why-icon"><i class = "fa-solid fa-circle-check"></i></span>
+										<h3>Choose Your Days</h3>
+										<p>Pick the days that fit your week.</p>
+									</div>
+	
+									<div class = "why-card">
+										<span class = "why-icon"><i class = "fa-solid fa-dumbbell"></i></span>
+										<h3>Stay Active</h3>
+										<p>Get out, get active.</p>
+									</div>
+	
+									<div class = "why-card">
+										<span class = "why-icon"><i class = "fa-solid fa-handshake"></i></span>
+										<h3>Make Friends</h3>
+										<p>Real community on the mats.</p>
+									</div>
+	
+									<div class = "why-card">
+										<span class = "why-icon"><i class = "fa-solid fa-bullseye"></i></span>
+										<h3>Challenge Yourself</h3>
+										<p>Skills that build confidence.</p>
+									</div>
+	
+									<div class = "why-card">
+										<span class = "why-icon"><i class = "fa-solid fa-face-laugh"></i></span>
+										<h3>Have Fun</h3>
+										<p>Active, happy classes, like in the photos.</p>
+									</div>
+	
+								</div>
+							</div>
+						</section>
+	
+	
+					<!-- Quick Questions -->
+						<section class = "section section--alt">
+							<div class = "container">
+								<div class = "faq faq--plus">
+									<h2 class = "section-title">Quick questions</h2>
+	
+									<div class = "faq-list">
+	
+										<details class = "faq-item">
+											<summary class = "faq-question">Do I have to wait until February to start?</summary>
+											<div class = "faq-answer">
+												<p>Not at all! Winter season runs Feb 1 - Jun 30, but you can start right away with a free trial class. 
+													When you register for Winter season, your training in December and January is free.</p>
+											</div>
+										</details>
+	
+										<details class = "faq-item">
+											<summary class = "faq-question">How do I register?</summary>
+											<div class = "faq-answer">
+												<p>Start by booking a <a href = "schedule.html" data-trial-open>free trial class</a>. Once you've tried a class, 
+													<a href = "#footer">reach out</a> and we'll send you your registration link.</p>
+											</div>
+										</details>
+
+										<details class ="faq-item">
+											<summary class = "faq-question">How often can I train?</summary>
+											<div class = "faq-answer">
+												<p>All programs run Monday through Friday, with weekend open mats available Saturday and 
+													Sunday at 10:30 am for students ages 10 and up. There is no minimum attendance requirement, 
+													and you can train as often as your schedule allows!</p>
+
+													<p>Check out our <a href = "schedule.html">schedule</a> for class times.</p>
+											</div>
+										</details>
+	
+									</div>
+								</div>
+							</div>
+						</section>
+	
+				</main>
+
+
+			<!-- Free Trial Popup -->
+				<dialog class = "trial-dialog" id = "trialDialog" aria-labelledby = "trialDialogTitle">
+					<button type = "button" aria-label = "Close" data-trial-close>&times;</button>
+	
+					<div class = "trial-dialog-body">
+	
+						<!-- Form -->
+							<form id = "trialForm">
+								<h2 class = "trial-dialog-title" id = "trialDialogTitle">Book a Free Trial</h2>
+								<p class = "trial-dialog-intro">Tell us a little about you and we'll get in touch to set up your first class.</p>
+	
+								<input type = "hidden" name = "_subject" value = "New free trial request (homepage)">
+								<input type = "hidden" name = "_template" value = "table">
+								<div class = "trial-dialog-honey" aria-hidden = "true">
+									<input type = "text" name = "_honey" tabindex = "-1" autocomplete = "off">
+								</div>
+	
+								<div class = "trial-dialog-row">
+									<div class = "trial-dialog-field">
+										<label for = "trialFirst">First name</label>
+										<input type = "text" id = "trialFirst" name = "first_name" autocomplete = "given-name" required>
+									</div>
+	
+									<div class = "trial-dialog-field">
+										<label for = "trialLast">Last name</label>
+										<input type = "text" id = "trialLast" name = "last_name" autocomplete = "family-name" required>
+									</div>
+								</div>
+	
+								<div class = "trial-dialog-field">
+									<label for = "trialEmail">Email</label>
+									<input type = "email" id = "trialEmail" name = "email" autocomplete = "email" required>
+								</div>
+	
+								<div class = "trial-dialog-field">
+									<label for = "trialPhone">Phone number</label>
+									<input type = "tel" id = "trialPhone" name = "phone" inputmode = "numeric" maxlength = "10" pattern = "[0-9]{10}" title = "10 digits, numbers only" autocomplete = "tel" required>
+								</div>
+	
+								<div class = "trial-dialog-field">
+									<label for = "trialProgram">Which program are you interested in?</label>
+									<select id = "trialProgram" name = "program" required>
+										<option value = "" disabled selected>Select a program</option>
+										<option>Youth No-Gi (Ages 6-13)</option>
+										<option>No-Gi (Ages 14+)</option>
+										<option>MMA (Ages 14+)</option>
+										<option>Not sure yet</option>
+									</select>
+								</div>
+	
+								<p class = "trial-dialog-error" hidden>Something went wrong sending that. Please try again, or call us at (250) 463-3131.</p>
+	
+								<button type = "submit">Request Free Trial</button>
+							</form>
+	
+						<!-- Thank you -->
+							<div class = "trial-dialog-done" hidden>
+								<i class = "trial-dialog-done-icon fa-solid fa-circle-check"></i>
+								<h2>Thanks, <span class = "trial-dialog-name"></span>!</h2>
+								<p>We got your request and will be in touch soon to set up your free trial class.</p>
+								<button type = "button" data-trial-close>Done</button>
+								<a href = "schedule.html">Want to pick a time now? See the schedule</a>
+							</div>
+	
+					</div>
+				</dialog>
 		
 
-        <!-- Footer -->    
-			<footer id = "footer">
+		<!-- Footer -->    
+			<footer id = "footer" class = "footer">
 
 				<!-- Form & Location -->
 					<div class = "form-location">
 
-					<!-- Form -->
-						<form class = "form" method = "post" action = "https://formsubmit.co/5706783fd4c76300c52561682502228e">
+						<!-- Form -->
+							<form class = "form footer-form" method = "post" action = "https://formsubmit.co/5706783fd4c76300c52561682502228e">
 
-							<!-- Fields -->
-								<div class = "field-left">
-									<label for = "nameInput">name</label>
-									<input type = "text" id = "nameInput" name = "name">
-								</div>
+								<!-- Fields -->
+									<div class = "field-left">
+										<label for = "nameInput">name</label>
+										<input type = "text" id = "nameInput" name = "name">
+									</div>
+									
+									<div class = "field-right">
+										<label for = "emailInput">email</label>
+										<input type = "email" id = "emailInput" name = "email">
+									</div>
+									
+									<div class = "field">
+										<label for = "messageTextArea">Message</label>
+										<textarea id = "messageTextArea" name = "message" rows = "6"></textarea>
+									</div>
+					
 								
-								<div class = "field-right">
-									<label for = "emailInput">email</label>
-									<input type = "email" id = "emailInput" name = "email">
-								</div>
+								<button onclick = "return contactForm()">Send</button>
+								<button type = "reset" value = "clear">Clear</button>
 								
-								<div class = "field">
-									<label for = "messageTextArea">Message</label>
-									<textarea id = "messageTextArea" name = "message" rows = "6"></textarea>
-								</div>
-							
-							<button onclick = "return contactForm()">Send</button>
-							<button type = "reset" value = "clear" class = "style1">Clear</button>
-							
-						</form>
-			
-
-					<!-- Location -->
-						<div class = "location">
+							</form>
 				
-							<div class = "maps">
-								<iframe src = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2526.67468015196!2d-119.23152652284392!3d50.707421271642275!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x537ef508ac5cdbe7%3A0x584c46cfd93e3c3e!2sSalmon%20Arm%20Jiu-Jitsu!5e0!3m2!1sen!2sca!4v1683385315972!5m2!1sen!2sca" 
-									allowfullscreen = "true" 
-									loading = "lazy"
-									referrerpolicy = "no-referrer-when-downgrade">
-								</iframe>
-							</div>
 
-						</div>
+						<!-- Location -->
+							<div class = "location">
+					
+								<div class = "maps">
+									<iframe src = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2526.67468015196!2d-119.23152652284392!3d50.707421271642275!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x537ef508ac5cdbe7%3A0x584c46cfd93e3c3e!2sSalmon%20Arm%20Jiu-Jitsu!5e0!3m2!1sen!2sca!4v1683385315972!5m2!1sen!2sca" 
+										allowfullscreen = "true" 
+										loading = "lazy"
+										referrerpolicy = "no-referrer-when-downgrade">
+									</iframe>
+								</div>
+
+							</div>
 
 					</div>
 
@@ -189,36 +322,39 @@
 				<!-- Contact & Socials Background -->
 					<div class = "contact-socials-wrapper">
 
-					<!-- Contact -->
-						<div class = "contact-socials">
+						<!-- Contact -->
+							<div class = "contact-socials">
 
-						<!-- Contact Info -->
-							<div class = "contact">
+							<!-- Contact Info -->
+								<div class = "contact">
 
-								<li><i class = "fa-solid fa-envelope style1"></i><a href = "mailto:info@salmonarmjiujitsu.ca" class = "style2">info@salmonarmjiujitsu.ca</a></li>
-								<li><i class = "fa-solid fa-phone style1"></i><a href = "tel:2504633131" class = "style3">(250) 463-3131</a></li>
-								<li><i class = "fa-solid fa-location-dot style1"></i><address>371 7th St SW </br>Salmon Arm, BC </br>V1E 1S9</address></li>
+									<li><i class = "fa-solid fa-envelope"></i><a href = "mailto:info@salmonarmjiujitsu.ca">info@salmonarmjiujitsu.ca</a></li>
+									<li><i class = "fa-solid fa-phone"></i><a href = "tel:2504633131">(250) 463-3131</a></li>
+									<li><i class = "fa-solid fa-location-dot"></i><address>371 7th St SW </br>Salmon Arm, BC </br>V1E 1S9</address></li>
+
+								</div>
+
+							<!-- Socials -->
+								<div class = "socials">
+
+									<h2>Follow Us</h2>
+									<a href = "https://www.instagram.com/salmonarmjiujitsu/"><i class = "fa-brands fa-instagram"></i></a>
+									<a href = "https://www.facebook.com/salmonarmjiujitsu/"><i class = "fa-brands fa-facebook-f"></i></a> 
+									<p>&copy; 2027 Salmon Arm Jiu-Jitsu</p>
+
+								</div>
 
 							</div>
-
-						<!-- Socials -->
-							<div class = "socials">
-
-								<h2>Social Media</h2>
-								<a href = "https://www.instagram.com/salmonarmjiujitsu/"><i class = "fa-brands fa-instagram style2"></i></a>
-								<a href = "https://www.facebook.com/salmonarmjiujitsu/"><i class = "fa-brands fa-facebook-f style2"></i></a> 
-								<p class = "style2">&copy; 2024 Salmon Arm Jiu-Jitsu</p>
-
-							</div>
-
-						</div>
 
 					</div>
 			</footer>
 
 
+
         <!-- Scripts -->
-            <script src = "assets/js/script.js"></script>
+			<script src = "assets/js/script.js"></script>
+			<script src = "assets/js/booking.js"></script>
+			<script src = "assets/js/home.js"></script>
             
     </body>
 </html>

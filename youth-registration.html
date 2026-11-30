@@ -15,7 +15,9 @@
 		<title>Salmon Arm Jiu-Jitsu | Youth Enrollment Form</title>
 		<meta charset = "utf-8" />
         <meta name = "viewport" content = "width = device-width, initial-scale = 1, user-scalable = yes" />
+		<link rel = "stylesheet" href = "assets/fonts/fontawesome-pro/css/all.min.css" />
 		<link rel = "stylesheet" href = "assets/css/style.css" />
+		<link rel = "stylesheet" href = "assets/css/pages/registration.css" />
 	</head>
 
 	<body style = "visibility: hidden;">
@@ -25,15 +27,15 @@
 					<a href = "index.html"><img class = "logo" src = "images/logo/logo.svg"></a>
 					
 					<ul class = "menu">
-						<li class = "close"><a><i class = "fa-solid fa-times style4"></i></a></li>
+						<li class = "close"><a><i class = "fa-solid fa-times"></i></a></li>
 						<li><a href = "schedule.html" class = "menu-link">Schedule</a></li>
 						<li><a href = "programs.html" class = "menu-link">Programs</a></li>
-						<li><a href = "trial.html" class = "menu-link">Free Trial</a></li>
+						<li><a href = "trial.html" class = "menu-link">Get Started</a></li>
 						<li><a href = "about.html" class = "menu-link">About</a></li>
 						<a class = "contact-button" href = "#footer">Contact</a>
 					</ul>
 
-					<a href = "#footer"><button class = "style4">Contact</button></a>
+					<a href = "#footer"><button>Contact</button></a>
 					<a class = "burger">&#9776;</a>
 				</nav>
 			</header>
@@ -42,10 +44,10 @@
         <!-- Main -->
 			<main>
 
-				<h2 style = "padding: 60px 0">Youth Registration</h2>
+				<h2 class = "registration-title">Youth Registration</h2>
 					
-				<section class = "registration-container season-registration">
-					<form class = "form" id = "registrationForm">
+				<section class = "registration-container">
+					<form class = "form registration-form" id = "registrationForm">
 
 						<!-- Parent & Child Info -->
 							<h2>Parent Info</h2>
@@ -84,49 +86,40 @@
 
 
 							<!-- Select Program -->
-								<div class = "programs-container">
+								<div class = "registration-programs">
 
 									<h2>Choose Program</h2>
 
-									<div class = "programs">
-
-										<label class = "program-schedules">
-											<input type = "radio" name="classTime" value = "4" required>
-											<div>
-												<div class = "heading">Ages 7-9</div>
-												<div class = "subheading">5:00 - 6:00 pm</div>
-												<div class = "details">Mon - Fri</div>
-											</div>
-										</label>
+									<div class = "registration-programs-grid">
 									
-										<label class = "program-schedules">
+										<label class = "program-option">
 											<input type = "radio" name = "classTime" value = "5">
 											<div>
-												<div class = "heading">Ages 10-13</div>
-												<div class = "subheading">5:00 - 6:00 pm</div>
-												<div class = "details">Mon - Fri</div>
+												<div class = "program-option-name">Ages 6-13</div>
+												<div class = "program-option-time">5:00 - 6:00 pm</div>
+												<div class = "program-option-days">Mon - Fri</div>
 											</div>
 										</label>
 									
-										<label class = "program-schedules">
+										<label class = "program-option">
 											<input type = "radio" name = "classTime" value = "6">
 											<div>
-												<div class = "heading">Ages 14+</div>
-												<div class = "subheading">6:00 - 7:15 pm</div>
-												<div class = "details">Mon - Fri</div>
+												<div class = "program-option-name">Ages 14+</div>
+												<div class = "program-option-time">6:00 - 7:15 pm</div>
+												<div class = "program-option-days">Mon - Fri</div>
 											</div>
 										</label>
 									</div>
 
 									<div class = "help-box">
 										<button type = "button" class = "help-toggle" id = "helpToggle">
-											<i class = "style8 fa-solid fa-circle-info"></i>
+											<i class = "fa-solid fa-circle-info"></i>
 											<span>Not sure what to choose?</span>
-											<i class = "style8 fa-solid fa-chevron-down arrow"></i>
+											<i class = "fa-solid fa-chevron-down arrow"></i>
 										</button>
 									
 										<div class = "help-content" id = "helpContent">
-											<p class = "style8">
+											<p>
 												Register for the option that best matches your child's age. We can always adjust placement later if needed.
 											</p>
 										</div>
@@ -142,13 +135,13 @@
 									<!-- Season -->
 										<div class = "season-card">
 						
-											<div class = "season-card-header blue">
-												<h4><i class = "style10 fa-solid fa-calendar"></i>
+											<div class = "season-card-header season-card-header--blue">
+												<h4><i class = "fa-solid fa-calendar"></i>
 												Season</h4>
 											</div>
 						
 											<div class = "season-card-content season-details">
-												<h3>Sep 7 – Jan 31</h3>
+												<h3>Feb 1 – Jun 30</h3>
 												<p>5-month season</p>
 											</div>
 						
@@ -157,14 +150,14 @@
 									<!-- Payment -->
 										<div class = "season-card">
 						
-											<div class = "season-card-header green">
-												<h4><i class = "style10 fa-solid fa-credit-card"></i>
+											<div class = "season-card-header season-card-header--green">
+												<h4><i class = "fa-solid fa-credit-card"></i>
 												Payment</h4>
 											</div>
 						
 											<div class = "season-card-content season-details">
 												<p>Regular: <s>$669 + GST</s></p>
-												<h3 style = "color: #00ff82">$334.50 + GST</h3>
+												<h3 class = "season-price">$535.50 + GST</h3>
 											</div>
 						
 										</div>
@@ -172,14 +165,14 @@
 									<!-- Refunds -->
 										<div class = "season-card">
 						
-											<div class = "season-card-header orange">
-												<h4><i class = "style10 fa-solid fa-arrow-rotate-left"></i>
+											<div class = "season-card-header season-card-header--orange">
+												<h4><i class = "fa-solid fa-arrow-rotate-left"></i>
 												Refunds</h4>
 											</div>
 						
 											<div class = "season-card-content">
 						
-												<p style = "margin-top:0;">
+												<p>
 													All registrations are final. We do not offer refunds for:
 												</p>
 						
@@ -200,7 +193,7 @@
 								<!-- Agreement Checkbox -->
 									<div class = "field">
 						
-										<label class = "interest-option" style = "margin: 25px 0 40px 0;">
+										<label class = "registration-agreement">
 											<input type = "checkbox" id = "agreement" required>
 											<span>
 												I have read and agree to the registration details above.
@@ -210,9 +203,9 @@
 									</div>
 					
 								<!-- Submit -->
-									<button type = "button" id = "payButton" class = "submit-button">
-										Continue to Payment
-									</button>
+									<div class = "registration-submit">
+										<button type = "button" id = "payButton">Continue to Payment</button>
+									</div>
 					</form>
 				</section>
 			</main>
@@ -220,49 +213,49 @@
 
 
          <!-- Footer -->    
-			<footer id = "footer">
+			<footer id = "footer" class = "footer">
 
 				<!-- Form & Location -->
 					<div class = "form-location">
 
-					<!-- Form -->
-						<form class = "form" method = "post" action = "https://formsubmit.co/5706783fd4c76300c52561682502228e">
+						<!-- Form -->
+							<form class = "form footer-form" method = "post" action = "https://formsubmit.co/5706783fd4c76300c52561682502228e">
 
-							<!-- Fields -->
-								<div class = "field-left">
-									<label for = "nameInput">name</label>
-									<input type = "text" id = "nameInput" name = "name">
-								</div>
+								<!-- Fields -->
+									<div class = "field-left">
+										<label for = "nameInput">name</label>
+										<input type = "text" id = "nameInput" name = "name">
+									</div>
+									
+									<div class = "field-right">
+										<label for = "emailInput">email</label>
+										<input type = "email" id = "emailInput" name = "email">
+									</div>
+									
+									<div class = "field">
+										<label for = "messageTextArea">Message</label>
+										<textarea id = "messageTextArea" name = "message" rows = "6"></textarea>
+									</div>
+					
 								
-								<div class = "field-right">
-									<label for = "emailInput">email</label>
-									<input type = "email" id = "emailInput" name = "email">
-								</div>
+								<button onclick = "return contactForm()">Send</button>
+								<button type = "reset" value = "clear">Clear</button>
 								
-								<div class = "field">
-									<label for = "messageTextArea">Message</label>
-									<textarea id = "messageTextArea" name = "message" rows = "6"></textarea>
-								</div>
+							</form>
 				
-							
-							<button onclick = "return contactForm()">Send</button>
-							<button type = "reset" value = "clear" class = "style1">Clear</button>
-							
-						</form>
-			
 
-					<!-- Location -->
-						<div class = "location">
-				
-							<div class = "maps">
-								<iframe src = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2526.67468015196!2d-119.23152652284392!3d50.707421271642275!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x537ef508ac5cdbe7%3A0x584c46cfd93e3c3e!2sSalmon%20Arm%20Jiu-Jitsu!5e0!3m2!1sen!2sca!4v1683385315972!5m2!1sen!2sca" 
-									allowfullscreen = "true" 
-									loading = "lazy"
-									referrerpolicy = "no-referrer-when-downgrade">
-								</iframe>
+						<!-- Location -->
+							<div class = "location">
+					
+								<div class = "maps">
+									<iframe src = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2526.67468015196!2d-119.23152652284392!3d50.707421271642275!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x537ef508ac5cdbe7%3A0x584c46cfd93e3c3e!2sSalmon%20Arm%20Jiu-Jitsu!5e0!3m2!1sen!2sca!4v1683385315972!5m2!1sen!2sca" 
+										allowfullscreen = "true" 
+										loading = "lazy"
+										referrerpolicy = "no-referrer-when-downgrade">
+									</iframe>
+								</div>
+
 							</div>
-
-						</div>
 
 					</div>
 
@@ -270,35 +263,35 @@
 				<!-- Contact & Socials Background -->
 					<div class = "contact-socials-wrapper">
 
-					<!-- Contact -->
-						<div class = "contact-socials">
+						<!-- Contact -->
+							<div class = "contact-socials">
 
-						<!-- Contact Info -->
-							<div class = "contact">
+							<!-- Contact Info -->
+								<div class = "contact">
 
-								<li><i class = "fa-solid fa-envelope style1"></i><a href = "mailto:info@salmonarmjiujitsu.ca" class = "style2">info@salmonarmjiujitsu.ca</a></li>
-								<li><i class = "fa-solid fa-phone style1"></i><a href = "tel:2504633131" class = "style3">(250) 463-3131</a></li>
-								<li><i class = "fa-solid fa-location-dot style1"></i><address>371 7th St SW </br>Salmon Arm, BC </br>V1E 1S9</address></li>
+									<li><i class = "fa-solid fa-envelope"></i><a href = "mailto:info@salmonarmjiujitsu.ca">info@salmonarmjiujitsu.ca</a></li>
+									<li><i class = "fa-solid fa-phone"></i><a href = "tel:2504633131">(250) 463-3131</a></li>
+									<li><i class = "fa-solid fa-location-dot"></i><address>371 7th St SW </br>Salmon Arm, BC </br>V1E 1S9</address></li>
+
+								</div>
+
+							<!-- Socials -->
+								<div class = "socials">
+
+									<h2>Follow Us</h2>
+									<a href = "https://www.instagram.com/salmonarmjiujitsu/"><i class = "fa-brands fa-instagram"></i></a>
+									<a href = "https://www.facebook.com/salmonarmjiujitsu/"><i class = "fa-brands fa-facebook-f"></i></a> 
+									<p>&copy; 2027 Salmon Arm Jiu-Jitsu</p>
+
+								</div>
 
 							</div>
-
-						<!-- Socials -->
-							<div class = "socials">
-
-								<h2>Social Media</h2>
-								<a href = "https://www.instagram.com/salmonarmjiujitsu/"><i class = "fa-brands fa-instagram style2"></i></a>
-								<a href = "https://www.facebook.com/salmonarmjiujitsu/"><i class = "fa-brands fa-facebook-f style2"></i></a> 
-								<p class = "style2">&copy; 2024 Salmon Arm Jiu-Jitsu</p>
-
-							</div>
-
-						</div>
 
 					</div>
 			</footer>
 
 		<!-- Wheel of Death -->
-			<div id = "loadingOverlay">
+			<div id = "loadingOverlay" class = "loading-overlay">
 				<div class = "loader"></div>
 			</div>
 

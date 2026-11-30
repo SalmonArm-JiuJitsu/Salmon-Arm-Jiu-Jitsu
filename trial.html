@@ -12,10 +12,12 @@
 			</script>
         <!-- End Google Tag -->
 
-		<title>Salmon Arm Jiu-Jitsu | Free Trial</title>
+		<title>Salmon Arm Jiu-Jitsu | Get Started</title>
 		<meta charset = "utf-8" />
         <meta name = "viewport" content = "width = device-width, initial-scale = 1, user-scalable = yes" />
+		<link rel = "stylesheet" href = "assets/fonts/fontawesome-pro/css/all.min.css" />
 		<link rel = "stylesheet" href = "assets/css/style.css" />
+		<link rel = "stylesheet" href = "assets/css/pages/trial.css" />
 	</head>
 
 	<body style = "visibility: hidden;">
@@ -25,168 +27,183 @@
 					<a href = "index.html"><img class = "logo" src = "images/logo/logo.svg"></a>
 					
 					<ul class = "menu">
-						<li class = "close"><a><i class = "fa-solid fa-times style4"></i></a></li>
+						<li class = "close"><a><i class = "fa-solid fa-times"></i></a></li>
 						<li><a href = "schedule.html" class = "menu-link">Schedule</a></li>
 						<li><a href = "programs.html" class = "menu-link">Programs</a></li>
-						<li><a href = "trial.html" class = "menu-link">Free Trial</a></li>
+						<li><a href = "trial.html" class = "menu-link">Get Started</a></li>
 						<li><a href = "about.html" class = "menu-link">About</a></li>
 						<a class = "contact-button" href = "#footer">Contact</a>
 					</ul>
 
-					<a href = "#footer"><button class = "style4">Contact</button></a>
+					<a href = "#footer"><button>Contact</button></a>
 					<a class = "burger">&#9776;</a>
 				</nav>
 			</header>
 
 
-        <!-- Main -->
-            <main>
+            <!-- Main -->
+			   <main>
 
-				<h1>Free Trial</h1>	
+                <h1>Your First Class</h1>
 
-				<!-- Form -->
+                <div class = "trial">
 
-					<section class = "registration-container" id = "formChoice" style = "padding-top: 80px; padding-bottom: 80px;"">
+					<!-- Safety First -->
+						<section>
+							<h2 class = "trial-label">Safety first</h2>
 
-						<div class = "form-choice-buttons">
+							<div class = "trial-cards">
 
-							<button class="style6" onclick="window.location.href='adult-request.html'">
-								Adult (Myself)
-							</button>
-							
-							<button class="style6" onclick="window.location.href='youth-request.html'">
-								Child (Parent/Guardian)
-							</button>
+								<article class = "trial-safety">
+									<i class = "fa-solid fa-ring trial-icon"></i>
+									<h3>Remove All Jewelry</h3>
+									<p>Rings, earrings, necklaces, bracelets, and watches all come off before class.</p>
+								</article>
 
-						</div>
+								<article class = "trial-safety">
+									<i class = "fa-solid fa-scissors trial-icon"></i>
+									<h3>Trim Nails</h3>
+									<p>Keep fingernails and toenails short and smooth, so no one gets scratched.</p>
+								</article>
 
-					</section>
+								<article class = "trial-safety">
+									<i class = "fa-solid fa-sparkles trial-icon"></i>
+									<h3>Be Clean and Tidy</h3>
+									<p>Arrive clean, in clean clothes, with long hair tied back.</p>
+								</article>
 
-				<!-- What to Wear -->
-					<h2 style = "margin: 100px 0 50px 0;">What To Wear</h2>
-
-						<!-- Attire -->
-						<div class = "attire-grid">
-					
-							<!-- Unsuitable -->
-								<div class = "attire-tile">
-									<div class = "attire-title red">Unsuitable</div>
-						
-									<div class = "attire-content">
-										<img src = "images/trial/unsuitable.jpg">
-						
-										<div class = "attire-labels">
-											<p>Hoodies / Pockets / Zippers</p>
-											<p>Crop Tops / Low Cuts / Short Shorts</p>
-										</div>
-									</div>
-								</div>
-					
-							<!-- Suitable -->
-								<div class = "attire-tile">
-									<div class = "attire-title blue">Suitable</div>
-						
-									<div class = "attire-content">
-										<img src = "images/trial/suitable.jpg">
-						
-										<div class = "attire-labels">
-											<p>T-Shirts & Shorts</p>
-											<p>T-Shirts & Long Shorts</p>
-										</div>
-									</div>
-								</div>
-					
-							<!-- Recommended -->
-								<div class = "attire-tile">
-									<div class = "attire-title green">Recommended</div>
-						
-									<div class = "attire-content">
-										<img src = "images/trial/recommended.jpg">
-						
-										<div class = "attire-labels">
-											<p>Long Sleeves & Spats</p>
-											<p>
-												Full Coverage<br>
-												<span class = "subtext">More Skin Protection</span>
-											</p>
-										</div>
-									</div>
-								</div>
-					
-						</div>
-					
-						<!-- For Everyone's Safety -->
-							<div class = "attire-tile full-width">
-								<div class = "attire-title gray">For Everyone's Safety</div>
-						
-								<div class = "attire-icons">
-						
-									<div>
-										<i class = "fa-solid fa-user"></i>
-										<p>Hair Tied Back</p>
-									</div>
-						
-									<div>
-										<i class = "fa-solid fa-hand"></i>
-										<p>Short, Trimmed Nails</p>
-									</div>
-						
-									<div>
-										<i class = "fa-solid fa-ring"></i>
-										<p>No Jewelry</p>
-									</div>
-						
-								</div>
 							</div>
-					
+						</section>
+
+
+                    <!-- What To Wear -->
+                        <section class = "trial-section">
+                            <h2>What To Wear</h2>
+
+                            <div class = "trial-cards">
+
+                                <!-- Unsuitable -->
+                                    <article class = "trial-card">
+                                        <img src = "images/trial/unsuitable.jpg" alt = "Unsuitable outfit">
+                                        <div class = "trial-card-body">
+                                            <span class = "trial-tag trial-tag--avoid">Avoid</span>
+                                            <h3>Unsuitable</h3>
+                                            <ul class = "trial-list trial-list--no">
+                                                <li>Anything with zippers, buttons, or metal</li>
+                                                <li>Hoodies, pockets, or loose, baggy clothing</li>
+                                                <li>Jewelry of any kind</li>
+                                                <li>Revealing clothing</li>
+                                            </ul>
+                                        </div>
+                                    </article>
+
+                                <!-- Suitable -->
+                                    <article class = "trial-card">
+                                        <img src = "images/trial/suitable.jpg" alt = "Suitable outfit">
+                                        <div class = "trial-card-body">
+                                            <span class = "trial-tag trial-tag--good">Works fine</span>
+                                            <h3>Suitable</h3>
+                                            <ul class = "trial-list trial-list--yes">
+                                                <li>Fitted t-shirt</li>
+                                                <li>Shorts/pants with a drawstring waist, no zippers, buttons or pockets</li>
+                                                <li>Comfortable, stretchy athletic wear</li>
+                                                <li>Workout clothes</li>
+                                            </ul>
+                                        </div>
+                                    </article>
+
+                                <!-- Recommended -->
+                                    <article class = "trial-card trial-card--best">
+                                        <img src = "images/trial/recommended.jpg" alt = "Recommended outfit">
+                                        <div class = "trial-card-body">
+                                            <span class = "trial-tag trial-tag--best">Best choice</span>
+                                            <h3>Recommended</h3>
+                                            <ul class = "trial-list trial-list--yes">
+                                                <li>Long-sleeve rashguard, fitted, no zippers or loose fabric</li>
+                                                <li>Leggings, or spats</li>
+                                                <li>Grappling-specific shorts over leggings or spats</li>
+                                            </ul>
+                                        </div>
+                                    </article>
+
+                            </div>
+
+							<div class = "trial-note">
+                                <i class = "fa-solid fa-thumbs-up"></i>
+                                <p>Don't have a rashguard or spats? <strong>Fitted gym clothes are fine</strong>, no need 
+									to buy anything new.</p>
+                            </div>
+
+                        </section>
+						
+
+					<!-- What You Need -->
+                        <div class = "trial-need">
+                            <h2 class = "trial-label">What you need</h2>
+                            <ul class = "trial-need-list">
+                                <li>Water bottle</li>
+                                <li>Gym clothes</li>
+                                <li>Barefoot or in socks, no special shoes needed</li>
+                            </ul>
+                        </div>
+
+
+                    <!-- Questions -->
+                        <section class = "trial-questions">
+                            <h2>Still Have Questions?</h2>
+                            <p>Email us and we will help you sort out what to bring and wear.</p>
+                            <a class = "trial-email" href = "mailto:info@salmonarmjiujitsu.ca">info@salmonarmjiujitsu.ca</a>
+                        </section>
+
+                </div>
             </main>
 
 
 
         <!-- Footer -->    
-			<footer id = "footer">
+			<footer id = "footer" class = "footer">
 
 				<!-- Form & Location -->
 					<div class = "form-location">
 
-					<!-- Form -->
-						<form class = "form" method = "post" action = "https://formsubmit.co/5706783fd4c76300c52561682502228e">
+						<!-- Form -->
+							<form class = "form footer-form" method = "post" action = "https://formsubmit.co/5706783fd4c76300c52561682502228e">
 
-							<!-- Fields -->
-								<div class = "field-left">
-									<label for = "nameInput">name</label>
-									<input type = "text" id = "nameInput" name = "name">
-								</div>
+								<!-- Fields -->
+									<div class = "field-left">
+										<label for = "nameInput">name</label>
+										<input type = "text" id = "nameInput" name = "name">
+									</div>
+									
+									<div class = "field-right">
+										<label for = "emailInput">email</label>
+										<input type = "email" id = "emailInput" name = "email">
+									</div>
+									
+									<div class = "field">
+										<label for = "messageTextArea">Message</label>
+										<textarea id = "messageTextArea" name = "message" rows = "6"></textarea>
+									</div>
+					
 								
-								<div class = "field-right">
-									<label for = "emailInput">email</label>
-									<input type = "email" id = "emailInput" name = "email">
-								</div>
+								<button onclick = "return contactForm()">Send</button>
+								<button type = "reset" value = "clear">Clear</button>
 								
-								<div class = "field">
-									<label for = "messageTextArea">Message</label>
-									<textarea id = "messageTextArea" name = "message" rows = "6"></textarea>
-								</div>
+							</form>
 				
-							
-							<button onclick = "return contactForm()">Send</button>
-							<button type = "reset" value = "clear" class = "style1">Clear</button>
-							
-						</form>
-			
 
-					<!-- Location -->
-						<div class = "location">
-				
-							<div class = "maps">
-								<iframe src = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2526.67468015196!2d-119.23152652284392!3d50.707421271642275!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x537ef508ac5cdbe7%3A0x584c46cfd93e3c3e!2sSalmon%20Arm%20Jiu-Jitsu!5e0!3m2!1sen!2sca!4v1683385315972!5m2!1sen!2sca" 
-									allowfullscreen = "true" 
-									loading = "lazy"
-									referrerpolicy = "no-referrer-when-downgrade">
-								</iframe>
+						<!-- Location -->
+							<div class = "location">
+					
+								<div class = "maps">
+									<iframe src = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2526.67468015196!2d-119.23152652284392!3d50.707421271642275!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x537ef508ac5cdbe7%3A0x584c46cfd93e3c3e!2sSalmon%20Arm%20Jiu-Jitsu!5e0!3m2!1sen!2sca!4v1683385315972!5m2!1sen!2sca" 
+										allowfullscreen = "true" 
+										loading = "lazy"
+										referrerpolicy = "no-referrer-when-downgrade">
+									</iframe>
+								</div>
+
 							</div>
-
-						</div>
 
 					</div>
 
@@ -194,29 +211,29 @@
 				<!-- Contact & Socials Background -->
 					<div class = "contact-socials-wrapper">
 
-					<!-- Contact -->
-						<div class = "contact-socials">
+						<!-- Contact -->
+							<div class = "contact-socials">
 
-						<!-- Contact Info -->
-							<div class = "contact">
+							<!-- Contact Info -->
+								<div class = "contact">
 
-								<li><i class = "fa-solid fa-envelope style1"></i><a href = "mailto:info@salmonarmjiujitsu.ca" class = "style2">info@salmonarmjiujitsu.ca</a></li>
-								<li><i class = "fa-solid fa-phone style1"></i><a href = "tel:2504633131" class = "style3">(250) 463-3131</a></li>
-								<li><i class = "fa-solid fa-location-dot style1"></i><address>371 7th St SW </br>Salmon Arm, BC </br>V1E 1S9</address></li>
+									<li><i class = "fa-solid fa-envelope"></i><a href = "mailto:info@salmonarmjiujitsu.ca">info@salmonarmjiujitsu.ca</a></li>
+									<li><i class = "fa-solid fa-phone"></i><a href = "tel:2504633131">(250) 463-3131</a></li>
+									<li><i class = "fa-solid fa-location-dot"></i><address>371 7th St SW </br>Salmon Arm, BC </br>V1E 1S9</address></li>
+
+								</div>
+
+							<!-- Socials -->
+								<div class = "socials">
+
+									<h2>Follow Us</h2>
+									<a href = "https://www.instagram.com/salmonarmjiujitsu/"><i class = "fa-brands fa-instagram"></i></a>
+									<a href = "https://www.facebook.com/salmonarmjiujitsu/"><i class = "fa-brands fa-facebook-f"></i></a> 
+									<p>&copy; 2027 Salmon Arm Jiu-Jitsu</p>
+
+								</div>
 
 							</div>
-
-						<!-- Socials -->
-							<div class = "socials">
-
-								<h2>Social Media</h2>
-								<a href = "https://www.instagram.com/salmonarmjiujitsu/"><i class = "fa-brands fa-instagram style2"></i></a>
-								<a href = "https://www.facebook.com/salmonarmjiujitsu/"><i class = "fa-brands fa-facebook-f style2"></i></a> 
-								<p class = "style2">&copy; 2024 Salmon Arm Jiu-Jitsu</p>
-
-							</div>
-
-						</div>
 
 					</div>
 			</footer>
@@ -225,7 +242,7 @@
 
         <!-- Scripts -->
             <script src = "assets/js/script.js"></script>
-			<script src = "assets/js/youth-forms.js"></script>
+			<script src = "assets/js/trial.js"></script>
             
     </body>
 </html>
