@@ -189,41 +189,6 @@
 		color: #d97706;
 	}
 
-	.trial-note {
-		display: flex;
-		align-items: center;
-		gap: 18px;
-		width: 100%;
-		max-width: none;
-		margin: 24px 0 0;
-		padding: 18px 22px;
-		background: #d9ffed;
-		border: 2px solid #09f1a8;
-		border-radius: 14px;
-	}
-
-	.trial-note p {
-		font-size: 12pt;
-		letter-spacing: 0.5px;
-		line-height: 1.5;
-	}
-
-	.trial-note strong {
-		font-family: "nimbus-sans-bold";
-		font-weight: normal;
-	}
-	
-	.trial-note i {
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		flex-shrink: 0;
-		padding: 0;
-		background: none;
-		color: #1a7a3a;
-		font-size: 30px;
-	}
-
 /* 4. Safety first */
 
 .trial-safety {
