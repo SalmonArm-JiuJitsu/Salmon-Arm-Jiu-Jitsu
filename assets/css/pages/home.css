@@ -3,7 +3,7 @@
 
    CONTENTS
    1. Hero
-   2. Promo card
+   2. Deal Strip
    3. Class cards
    4. Why train here
    (FAQ is shared, see style.css)
@@ -100,14 +100,6 @@
 			text-transform: none;
 		}
 
-	.home-divider {
-		width: 60px;
-		height: 4px;
-		margin: 36px auto;
-		border-radius: 2px;
-		background: #c5cde0;
-	}
-
 	/* Sign Up Now: yellow call-to-action */
 	.home-content button {
 		min-width: 320px;
@@ -154,10 +146,6 @@
 		/* one line on desktop: wider title, one line shorter */
 		.home-content h1 span {
 			display: inline;
-		}
-
-		.home-divider {
-			margin: 24px auto;
 		}
 	}
 
@@ -398,5 +386,9 @@
 
 		main > .section:first-child {
 			padding-top: 24px;
+		}
+
+		.home-photo-wrap {
+			height: 380px;
 		}
 	}
