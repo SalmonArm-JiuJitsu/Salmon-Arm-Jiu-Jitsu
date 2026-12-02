@@ -389,6 +389,6 @@
 		}
 
 		.home-photo-wrap {
-			height: clamp(300px, 80vw, 380px);
+			height: clamp(300px, 42vw, 480px);
 		}
 	}
