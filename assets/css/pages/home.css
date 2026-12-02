@@ -391,4 +391,8 @@
 		.home-content {
 			margin-top: -35px;
 		}
+
+		.home-photo {
+			object-position: center 18%;
+		}
 	}
