@@ -388,7 +388,7 @@
 			padding-top: 24px;
 		}
 
-		.home-photo-wrap {
-			height: clamp(300px, 42vw, 480px);
+		.home-content {
+			margin-top: -20px;
 		}
 	}
