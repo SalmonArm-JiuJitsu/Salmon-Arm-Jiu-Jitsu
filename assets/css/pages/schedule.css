@@ -214,7 +214,7 @@
 
 		.day-date {
 			display: inline;
-			font-size: 0.9rem;
+			font-size: 1rem;
 			font-weight: normal;
 			opacity: 0.8;
 		}
@@ -222,18 +222,19 @@
 
 /* background and text color are set inline from PROGRAMS in schedule.js */
 .class-block {
-	padding: 10px;
+	padding: 14px 12px;
 	border-radius: 6px;
-	font-size: 10.8pt;
+	font-size: 12pt;
+	line-height: 1.35;
 }
 
 	.class-time {
 		font-weight: bold;
-		margin-bottom: 2px;
+		margin-bottom: 5px;
 	}
 
 	.no-booking-yet {
-		margin-top: 4px;
+		margin-top: 5px;
 		font-size: 9.6pt;
 		color: #e53935;
 		font-weight: bold;
@@ -242,8 +243,8 @@
 	/* "Book Free Trial" link inside a class block */
 	.schedule-button {
 		display: inline-block;
-		margin-top: 4px;
-		padding: 4px 8px;
+		margin-top: 12px;
+		padding: 8px 10px;
 		font-size: 9.6pt;
 		font-weight: bold;
 		color: #000;
