@@ -23,13 +23,13 @@ const BOOKING_WINDOW_DAYS = 14;
 const PROGRAMS = {
 	'no-gi-6-13': {
 		title: 'Jiu-Jitsu (Ages 6-13)',
-		color: '#00d5ff',
-		textColor: '#131313',
+		color: 'var(--cyan)',
+		textColor: '#eee',
 		allowSelf: false
 	},
 	'no-gi-14+': {
 		title: 'Jiu-Jitsu (Ages 14+)',
-		color: '#4a0391',
+		color: '#1352a2',
 		textColor: '#eee'
 	},
 	'mma-14+': {
@@ -39,7 +39,7 @@ const PROGRAMS = {
 	},
 	'open-mat': {
 		title: 'Open Mat',
-		color: '#7c4dff'
+		color: '#2dd4bf'
 	}
 };
 
