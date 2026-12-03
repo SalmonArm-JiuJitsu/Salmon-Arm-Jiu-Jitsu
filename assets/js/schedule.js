@@ -34,6 +34,15 @@ function matchesFilter(entry, filter) {
 	return entry.program === filter;
 }
 
+// "5:00pm - 6:00pm" -> "5:00 - 6:00 pm" (only when both ends share am/pm)
+function formatTimeRange(time) {
+	return time.replace(
+		/(\d{1,2}(?::\d{2})?)\s*(am|pm)(\s*[-–]\s*\d{1,2}(?::\d{2})?\s*)(am|pm)/i,
+		(match, start, p1, middle, p2) =>
+			p1.toLowerCase() === p2.toLowerCase() ? start + middle + p2 : match
+	);
+}
+
 // ---------- Rendering ----------
 
 function createControls(startOfWeek) {
@@ -75,19 +84,19 @@ function createActionElement(entry, startTime) {
 }
 
 function createClassBlock(entry, date) {
-	const block = createEl('div', 'class-block');
+    const block = createEl('div', 'class-block');
 
-	const program = PROGRAMS[entry.program];
-	block.style.background = program.color || '#1e1e1e';
-	block.style.color = program.textColor || '#fff';
+    const program = PROGRAMS[entry.program];
+    block.style.background = program.color || '#1e1e1e';
+    block.style.color = program.textColor || '#fff';
 
-	block.appendChild(createEl('div', 'class-time', entry.time));
-	block.appendChild(createEl('div', 'class-title', program.title));
+    block.appendChild(createEl('div', 'class-time', formatTimeRange(entry.time)));
+    block.appendChild(createEl('div', 'class-title', program.title));
 
-	const action = createActionElement(entry, getStartDateTime(date, entry.time));
-	if (action) block.appendChild(action);
+    const action = createActionElement(entry, getStartDateTime(date, entry.time));
+    if (action) block.appendChild(action);
 
-	return block;
+    return block;
 }
 
 function createDayColumn(date) {
