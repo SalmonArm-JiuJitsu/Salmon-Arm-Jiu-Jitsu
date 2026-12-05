@@ -1,0 +1,310 @@
+<!DOCTYPE HTML>
+<html>
+	<head>
+		<!-- Google Tag -->
+			<script async src="https://www.googletagmanager.com/gtag/js?id=G-TY661EEQLE"></script>
+			<script>
+				window.dataLayer = window.dataLayer || [];
+				function gtag(){dataLayer.push(arguments);}
+				gtag('js', new Date());
+
+				gtag('config', 'G-TY661EEQLE');
+			</script>
+        <!-- End Google Tag -->
+
+		<title>Salmon Arm Jiu-Jitsu | Rashguard Order</title>
+		<meta charset = "utf-8" />
+        <meta name = "viewport" content = "width = device-width, initial-scale = 1, user-scalable = yes" />
+		<link rel = "stylesheet" href = "assets/fonts/fontawesome-pro/css/all.min.css" />
+		<link rel = "stylesheet" href = "assets/css/style.css" />
+		<link rel = "stylesheet" href = "assets/css/pages/registration.css" />
+		<link rel = "stylesheet" href = "assets/css/pages/order.css" />
+	</head>
+
+	<body style = "visibility: hidden;">
+        <!-- Navbar & Menu -->
+			<header>
+				<nav class = "navbar">
+					<a href = "index.html"><img class = "logo" src = "images/logo/logo.svg"></a>
+					
+					<ul class = "menu">
+						<li class = "close"><a><i class = "fa-solid fa-times"></i></a></li>
+						<li><a href = "schedule.html" class = "menu-link">Schedule</a></li>
+						<li><a href = "programs.html" class = "menu-link">Programs</a></li>
+						<li><a href = "trial.html" class = "menu-link">What to Wear</a></li>
+						<li><a href = "about.html" class = "menu-link">About</a></li>
+						<a class = "contact-button" href = "#footer">Contact</a>
+					</ul>
+
+					<a href = "#footer"><button>Contact</button></a>
+					<a class = "burger">&#9776;</a>
+				</nav>
+			</header>
+
+
+        <!-- Main -->
+			<main>
+
+				<!-- Title -->
+				<div class = "order-header">
+					<p class = "order-eyebrow">Salmon Arm Jiu-Jitsu</p>
+					<h2 class = "order-title">Rashguard Pre-Order</h2>
+				</div>
+
+				<!-- Deadline -->
+				<div class = "order-deadline">
+					<span class = "order-deadline-label">Order Deadline</span>
+					<span class = "order-deadline-text">All rashguard orders must be placed by <strong>December 14</strong></span>
+				</div>
+
+				<section class = "registration-container">
+					<form class = "form registration-form order-form" id = "rashguardForm">
+
+						<!-- ============ WHAT YOU'RE ORDERING ============ -->
+							<div class = "order-card order-hero">
+
+								<div class = "order-card-head">
+									<h2>Select Style</h2>
+								</div>
+
+								<img class = "order-photo" src = "images/rashguard/example.webp">
+
+								<div class = "choice-grid sleeve-grid">
+
+									<label class = "choice">
+										<input type = "radio" name = "sleeve" value = "Short Sleeve" required>
+										<span class = "choice-body">
+											<span class = "choice-name">Short Sleeve</span>
+										</span>
+									</label>
+
+									<label class = "choice">
+										<input type = "radio" name = "sleeve" value = "Long Sleeve">
+										<span class = "choice-body">
+											<span class = "choice-name">Long Sleeve</span>
+										</span>
+									</label>
+
+								</div>
+							</div>
+
+
+						<!-- ============ 2. SIZE ============ -->
+							<div class = "order-card">
+
+								<div class = "order-card-head">
+									<h2>Select Size</h2>
+								</div>
+
+								<div class = "photo-wrap">
+									<img class = "order-photo" src = "images/rashguard/sizeChart.webp">
+									<a class = "photo-zoom" href = "images/rashguard/sizeChart.webp" target = "_blank" rel = "noopener" aria-label = "Open size chart full size"><i class = "fa-solid fa-magnifying-glass-plus"></i></a>
+								</div>
+
+								<h3 class = "size-group-title"><span>Youth</span></h3>
+								<div class = "chip-row">
+									<label class = "chip"><input type = "radio" name = "size" value = "Youth Small" required><span>Small</span></label>
+									<label class = "chip"><input type = "radio" name = "size" value = "Youth Medium"><span>Med</span></label>
+									<label class = "chip"><input type = "radio" name = "size" value = "Youth Large"><span>Large</span></label>
+								</div>
+
+								<h3 class = "size-group-title"><span>Adult</span></h3>
+								<div class = "chip-row">
+									<label class = "chip"><input type = "radio" name = "size" value = "Adult XS"><span>XS</span></label>
+									<label class = "chip"><input type = "radio" name = "size" value = "Adult Small"><span>Small</span></label>
+									<label class = "chip"><input type = "radio" name = "size" value = "Adult Medium"><span>Med</span></label>
+									<label class = "chip"><input type = "radio" name = "size" value = "Adult Large"><span>Large</span></label>
+									<label class = "chip"><input type = "radio" name = "size" value = "Adult XL"><span>XL</span></label>
+									<label class = "chip"><input type = "radio" name = "size" value = "Adult 2XL"><span>2XL</span></label>
+									<label class = "chip"><input type = "radio" name = "size" value = "Adult 3XL"><span>3XL</span></label>
+								</div>
+							</div>
+
+
+						<!-- ============ 3. YOUR INFO ============ -->
+							<div class = "order-card">
+
+								<div class = "order-card-head">
+									<h2>Your Info</h2>
+								</div>
+
+								<div class = "field-left">
+									<input type = "text" id = "firstName" name = "firstName" placeholder = "First Name" required>
+								</div>
+
+								<div class = "field-right">
+									<input type = "text" id = "lastName" name = "lastName" placeholder = "Last Name" required>
+								</div>
+
+								<div class = "field">
+									<input type = "email" id = "email" name = "email" placeholder = "Email" required>
+								</div>
+
+								<div class = "field">
+									<input type = "tel" id = "phone" name = "phone" placeholder = "Phone" required>
+								</div>
+							</div>
+
+
+						<!-- ============ 4. WHO IS IT FOR ============ -->
+							<div class = "order-card">
+
+								<div class = "order-card-head">
+									<h2>Who Is It For?</h2>
+								</div>
+
+								<div class = "choice-grid">
+
+									<label class = "choice">
+										<input type = "radio" name = "orderFor" value = "self" required>
+										<span class = "choice-body">
+											<span class = "choice-name">Myself</span>
+											<span class = "choice-sub">The person ordering</span>
+										</span>
+									</label>
+
+									<label class = "choice">
+										<input type = "radio" name = "orderFor" value = "child">
+										<span class = "choice-body">
+											<span class = "choice-name">A Student</span>
+											<span class = "choice-sub">My child / youth student</span>
+										</span>
+									</label>
+
+								</div>
+
+								<!-- Only shown when "A Student" is picked -->
+								<div class = "kid-fields" id = "kidFields">
+
+									<p class = "kid-fields-title">Student's name</p>
+
+									<div class = "field-left">
+										<input type = "text" id = "kidFirstName" name = "kidFirstName" placeholder = "First Name">
+									</div>
+
+									<div class = "field-right">
+										<input type = "text" id = "kidLastName" name = "kidLastName" placeholder = "Last Name">
+									</div>
+
+								</div>
+							</div>
+
+
+						<!-- ============ EXTRA RASHGUARDS (added by order.js) ============ -->
+							<div id = "extraItems"></div>
+
+							<div class = "add-item">
+								<button type = "button" id = "addItemButton">Add Another Rashguard</button>
+								<p class = "item-count" id = "itemCount"></p>
+							</div>
+
+
+						<!-- ============ SUBMIT ============ -->
+							<div class = "field">
+								<label class = "registration-agreement">
+									<input type = "checkbox" id = "agreement" required>
+									<span>
+										I understand this is a pre-order that is paid for in advance, and that all sales are final.
+									</span>
+								</label>
+							</div>
+
+							<div class = "registration-submit">
+								<button type = "button" id = "payButton">Continue to Payment</button>
+							</div>
+
+					</form>
+				</section>
+			</main>
+
+
+
+         <!-- Footer -->    
+			<footer id = "footer" class = "footer">
+
+				<!-- Form & Location -->
+					<div class = "form-location">
+
+						<!-- Form -->
+							<form class = "form footer-form" method = "post" action = "https://formsubmit.co/5706783fd4c76300c52561682502228e">
+
+								<!-- Fields -->
+									<div class = "field-left">
+										<label for = "nameInput">name</label>
+										<input type = "text" id = "nameInput" name = "name">
+									</div>
+									
+									<div class = "field-right">
+										<label for = "emailInput">email</label>
+										<input type = "email" id = "emailInput" name = "email">
+									</div>
+									
+									<div class = "field">
+										<label for = "messageTextArea">Message</label>
+										<textarea id = "messageTextArea" name = "message" rows = "6"></textarea>
+									</div>
+					
+								
+								<button onclick = "return contactForm()">Send</button>
+								<button type = "reset" value = "clear">Clear</button>
+								
+							</form>
+				
+
+						<!-- Location -->
+							<div class = "location">
+					
+								<div class = "maps">
+									<iframe src = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2526.67468015196!2d-119.23152652284392!3d50.707421271642275!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x537ef508ac5cdbe7%3A0x584c46cfd93e3c3e!2sSalmon%20Arm%20Jiu-Jitsu!5e0!3m2!1sen!2sca!4v1683385315972!5m2!1sen!2sca" 
+										allowfullscreen = "true" 
+										loading = "lazy"
+										referrerpolicy = "no-referrer-when-downgrade">
+									</iframe>
+								</div>
+
+							</div>
+
+					</div>
+
+				
+				<!-- Contact & Socials Background -->
+					<div class = "contact-socials-wrapper">
+
+						<!-- Contact -->
+							<div class = "contact-socials">
+
+							<!-- Contact Info -->
+								<div class = "contact">
+
+									<li><i class = "fa-solid fa-envelope"></i><a href = "mailto:info@salmonarmjiujitsu.ca">info@salmonarmjiujitsu.ca</a></li>
+									<li><i class = "fa-solid fa-phone"></i><a href = "tel:2504633131">(250) 463-3131</a></li>
+									<li><i class = "fa-solid fa-location-dot"></i><address>371 7th St SW </br>Salmon Arm, BC </br>V1E 1S9</address></li>
+
+								</div>
+
+							<!-- Socials -->
+								<div class = "socials">
+
+									<h2>Follow Us</h2>
+									<a href = "https://www.instagram.com/salmonarmjiujitsu/"><i class = "fa-brands fa-instagram"></i></a>
+									<a href = "https://www.facebook.com/salmonarmjiujitsu/"><i class = "fa-brands fa-facebook-f"></i></a> 
+									<p>&copy; 2027 Salmon Arm Jiu-Jitsu</p>
+
+								</div>
+
+							</div>
+
+					</div>
+			</footer>
+
+		<!-- Wheel of Death -->
+			<div id = "loadingOverlay" class = "loading-overlay">
+				<div class = "loader"></div>
+			</div>
+
+        <!-- Scripts -->
+            <script src = "assets/js/script.js"></script>  
+			<script src = "assets/js/order.js"></script>
+            
+    </body>
+</html>
