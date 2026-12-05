@@ -42,7 +42,7 @@
 	.home-photo {
 		height: 100%;
 		object-fit: cover;
-		object-position: center 16%;
+		object-position: center 13.5%;
 	}
 
 .home-content {
@@ -393,6 +393,6 @@
 		}
 
 		.home-photo {
-			object-position: center 18%;
+			object-position: center 20.5%;
 		}
 	}
