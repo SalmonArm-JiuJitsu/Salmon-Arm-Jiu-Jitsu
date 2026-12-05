@@ -1,6 +1,6 @@
 // Rashguard Order Upload & Payment
 
-const SHEETS_URL = "https://script.google.com/macros/s/AKfycbw6tynxdONUD7ODKK3xy7SyuBaRHPNDEnYdkDngOoTAIMbyFmGalM_Tre_h-hzz92wj/exec";
+const SHEETS_URL = "https://script.google.com/macros/s/AKfycbyQqGbWUWvxOPllXpqJcDkibvDfMt_wjHVT02RwwRI7oPXqQG9TbFRgFmqg-WHum3QLrQ/exec";
 
 // Most rashguards in one order. The Apps Script builds the Square payment
 // link for whatever quantity is sent, so this is just a sanity limit.
