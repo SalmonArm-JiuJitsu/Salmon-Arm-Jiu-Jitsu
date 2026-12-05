@@ -1,19 +1,10 @@
 // Rashguard Order Upload & Payment
 
-const SHEETS_URL = "https://script.google.com/macros/s/AKfycbzLCbsIU0CO1Ib-FxO0AV0Z0-g_H13cQ4RKnWioRKJ4hsNwFrl08e5XZVKKJc6xKlRu2A/exec";
+const SHEETS_URL = "https://script.google.com/macros/s/AKfycbw6tynxdONUD7ODKK3xy7SyuBaRHPNDEnYdkDngOoTAIMbyFmGalM_Tre_h-hzz92wj/exec";
 
-// One Square link per number of rashguards in the order.
-// Each link's amount = number of rashguards x the single price, and each needs
-// "Redirect to a website after checkout" turned on (same thank-you page).
-const SQUARE_URLS = {
-    1: "https://square.link/u/198klRKm",
-    2: "https://square.link/u/Srcq2vgf",
-    3: "https://square.link/u/ypshRxug",
-    4: "https://square.link/u/o51qqnTs"
-};
-
-// Most rashguards in one order. Keep this in step with the links above.
-const MAX_ITEMS = 4;
+// Most rashguards in one order. The Apps Script builds the Square payment
+// link for whatever quantity is sent, so this is just a sanity limit.
+const MAX_ITEMS = 10;
 
 let itemUid = 1;   // gives every extra rashguard unique radio button names
 
@@ -23,10 +14,6 @@ let itemUid = 1;   // gives every extra rashguard unique radio button names
 // Makes a unique ID for each order, e.g. RG-LM3K9XQ2AB7F
 function makeOrderId() {
     return "RG-" + Date.now().toString(36).toUpperCase() + Math.random().toString(36).slice(2, 6).toUpperCase();
-}
-
-function isMissing(url) {
-    return !url || url.includes("PASTE");
 }
 
 // Show / hide the student name fields inside one card
@@ -242,17 +229,8 @@ async function handleRashguardPayment() {
         return;
     }
 
-    // Items + which Square link to use
+    // Items + payload
     const items = collectItems();
-    const squareUrl = SQUARE_URLS[items.length];
-
-    // Don't save anything if there's no payment link for this many rashguards
-    if (isMissing(squareUrl)) {
-        alert("Sorry, we can't take an order with " + items.length + " rashguards yet. Please remove one or place a separate order.");
-        return;
-    }
-
-    // Payload
     const orderId = makeOrderId();
 
     const payload = {
@@ -268,29 +246,26 @@ async function handleRashguardPayment() {
     // Show loading spinner
     document.getElementById("loadingOverlay").classList.add("show");
 
-    // Send to Google Sheets
+    // Send to Apps Script, which saves the order as Pending
+    // and returns a Square payment link for this exact order
     try {
 
-        await fetch(SHEETS_URL, {
+        const res = await fetch(SHEETS_URL, {
             method: "POST",
             body: JSON.stringify(payload)
         });
 
-        // Remember this order so the thank-you page can mark it as returned from checkout
-        try {
-            localStorage.setItem("rashguardOrderId", orderId);
-        }
-        catch (e) {
-            console.warn("Could not remember order ID", e);
-        }
+        const out = await res.json();
 
-        window.location.href = squareUrl;
+        if (!out.url) throw new Error(out.error || "No payment link returned");
+
+        window.location.href = out.url;
 
     }
     catch (err) {
         document.getElementById("loadingOverlay").classList.remove("show");
 
-        alert("There was a problem saving your order. Please try again.");
+        alert("There was a problem starting your payment. Please try again.");
         console.error(err);
 
     }
