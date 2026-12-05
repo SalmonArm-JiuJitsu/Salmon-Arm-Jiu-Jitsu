@@ -147,32 +147,6 @@
 
         <!-- Scripts -->
             <script src = "assets/js/script.js"></script>  
-			<script>
-				// Tell the sheet this order made it back from Square checkout
-				(function () {
-					const SHEETS_URL = "https://script.google.com/macros/s/AKfycbzLCbsIU0CO1Ib-FxO0AV0Z0-g_H13cQ4RKnWioRKJ4hsNwFrl08e5XZVKKJc6xKlRu2A/exec";
-
-					let orderId = null;
-
-					try {
-						orderId = localStorage.getItem("rashguardOrderId");
-					}
-					catch (e) {
-						return;
-					}
-
-					if (!orderId) return;
-
-					fetch(SHEETS_URL, {
-						method: "POST",
-						body: JSON.stringify({ formType: "rashguard-returned", orderId: orderId })
-					})
-					.then(() => {
-						try { localStorage.removeItem("rashguardOrderId"); } catch (e) {}
-					})
-					.catch(err => console.error(err));
-				})();
-			</script>
             
     </body>
 </html>
