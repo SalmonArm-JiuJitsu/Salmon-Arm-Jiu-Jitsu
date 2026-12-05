@@ -7,9 +7,9 @@ const SHEETS_URL = "https://script.google.com/macros/s/AKfycbzLCbsIU0CO1Ib-FxO0A
 // "Redirect to a website after checkout" turned on (same thank-you page).
 const SQUARE_URLS = {
     1: "https://square.link/u/198klRKm",
-    2: "PASTE_2_RASHGUARD_LINK_HERE",
-    3: "PASTE_3_RASHGUARD_LINK_HERE",
-    4: "PASTE_4_RASHGUARD_LINK_HERE"
+    2: "https://square.link/u/Srcq2vgf",
+    3: "https://square.link/u/ypshRxug",
+    4: "https://square.link/u/o51qqnTs"
 };
 
 // Most rashguards in one order. Keep this in step with the links above.
