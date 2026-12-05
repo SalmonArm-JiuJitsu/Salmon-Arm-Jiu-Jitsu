@@ -1,0 +1,425 @@
+/* ==========================================================
+   ORDER PAGE (rashguards)
+   order.html. Loads AFTER registration.css and reuses its
+   title, container, input and agreement styles. The
+   Continue to Payment button is untouched (same as youth).
+
+   CONTENTS
+   0. Title + deadline notice
+   1. Section cards
+   2. Images
+   3. Option buttons (sleeve, who it's for, sizes)
+   4. Student name fields
+   5. Extra rashguards
+   ========================================================== */
+
+
+/* ==========================================================
+   0. Title + deadline notice
+   ========================================================== */
+
+   .order-header {
+	padding: 70px 0 34px 0;
+	text-align: center;
+}
+
+	.order-eyebrow {
+		margin-bottom: 14px;
+		font-family: "nimbus-sans-bold";
+		font-size: 12pt;
+		letter-spacing: 6px;
+		text-transform: uppercase;
+		color: var(--blue);
+	}
+
+	.order-title {
+		font-family: "nimbus-sans-bold";
+		font-size: 40pt;
+		line-height: 1.05;
+		letter-spacing: 2px;
+		text-transform: uppercase;
+		color: var(--ink);
+	}
+
+		/* accent bar under the title (same as the section titles) */
+		.order-title::after {
+			content: "";
+			display: block;
+			width: 60px;
+			height: 4px;
+			margin: 24px auto 0;
+			border-radius: 2px;
+			background: var(--blue);
+		}
+
+		@media screen and (max-width: 600px) {
+			.order-header {
+				padding: 50px 0 26px 0;
+			}
+
+			.order-title {
+				font-size: 28pt;
+				line-height: 1.25;
+			}
+
+			.order-eyebrow {
+				font-size: 10.5pt;
+				letter-spacing: 4px;
+			}
+		}
+
+.order-deadline {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 8px;
+	max-width: 700px;
+	margin: 0 auto 26px auto;
+	padding: 22px 30px 20px;
+	border-radius: 14px;
+	background: var(--navy);
+	text-align: center;
+}
+
+	.order-deadline-label {
+		font-family: "nimbus-sans-bold";
+		font-size: 10.5pt;
+		letter-spacing: 4px;
+		text-transform: uppercase;
+		color: var(--cyan);
+	}
+
+	.order-deadline-text {
+		font-family: "nimbus-sans-regular";
+		font-size: 15pt;
+		line-height: 1.35;
+		color: #fff;
+	}
+
+		.order-deadline-text strong {
+			font-family: "nimbus-sans-bold";
+			font-weight: normal;
+			color: var(--cyan);
+		}
+
+
+/* ==========================================================
+   1. Section cards
+   ========================================================== */
+
+.order-card {
+	background: #fff;
+	border-radius: 14px;
+	padding: 28px 26px;
+	margin-bottom: 26px;
+	display: flow-root;       /* contains the floated name fields */
+	box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12), 0 8px 20px -6px rgba(15, 23, 42, 0.18);
+}
+
+	@media screen and (max-width: 500px) {
+		.order-card {
+			padding: 22px 16px;
+		}
+	}
+
+	.order-card-head {
+		margin-bottom: 22px;
+	}
+
+		.registration-form .order-card-head h2 {
+			margin: 0;
+			font-size: 24pt;
+			text-align: center;
+		}
+
+	/* the last field in a card shouldn't add extra space */
+	.order-card .field:last-child {
+		margin-bottom: 0;
+	}
+
+
+/* ==========================================================
+   2. Images
+   ========================================================== */
+
+.order-photo {
+	display: block;
+	width: 100%;
+	height: auto;
+	border: 1px solid var(--border);
+	border-radius: 10px;
+}
+
+
+/* small magnifier in the corner of a photo (opens it full size) */
+.photo-wrap {
+	position: relative;
+}
+
+	.photo-zoom {
+		position: absolute;
+		top: 10px;
+		right: 10px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 36px;
+		height: 36px;
+		border-radius: 8px;
+		background: rgba(255, 255, 255, 0.9);
+		border: 1px solid var(--border);
+	}
+
+		.photo-zoom i {
+			padding: 0;
+			font-size: 13pt;
+			color: #8a93a6;
+		}
+
+		.photo-zoom:hover i,
+		.photo-zoom:active i {
+			color: var(--blue);
+			transform: none;
+		}
+
+
+/* ==========================================================
+   3. Option buttons
+   Normal: blue. Hover: white with blue text + outline.
+   Selected: cyan, and the others in that group turn grey.
+   ========================================================== */
+
+.sleeve-grid {
+	margin-top: 22px;
+}
+
+.choice-grid {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: 14px;
+}
+
+.size-group-title {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	margin: 26px 0 14px 0;
+	font-family: "nimbus-sans-bold";
+	font-size: 11pt;
+	letter-spacing: 3px;
+	text-transform: uppercase;
+	color: var(--text-soft);
+}
+
+	/* line after the label */
+	.size-group-title::after {
+		content: "";
+		flex: 1;
+		height: 1px;
+		background: var(--border);
+	}
+
+	.size-group-title:first-of-type {
+		margin-top: 26px;
+	}
+
+.chip-row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+}
+
+/* the label wrapper */
+.registration-form .choice,
+.registration-form .chip {
+	position: relative;
+	display: block;
+	float: none;
+	margin: 0;
+	letter-spacing: normal;
+	cursor: pointer;
+}
+
+	/* real radio sits invisibly over the button (keeps keyboard + validation working) */
+	.registration-form .choice input,
+	.registration-form .chip input {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		margin: 0;
+		opacity: 0;
+		cursor: pointer;
+		z-index: 1;
+	}
+
+/* the visible button */
+.choice-body,
+.chip span {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 4px;
+	height: 100%;
+	padding: 20px 12px 17px;
+	box-sizing: border-box;
+	text-align: center;
+	background: var(--blue);
+	border-radius: 8px;
+	color: #fff;
+	font-family: "nimbus-sans-bold";
+	transition: 0.15s ease-in-out;
+}
+
+.chip {
+	flex: 1 1 82px;
+	max-width: 130px;
+}
+
+	.chip span {
+		display: block;
+		padding: 15px 10px 12px;
+		font-size: 14pt;
+	}
+
+.choice-name {
+	font-size: 16pt;
+	line-height: 1.1;
+}
+
+.choice-sub {
+	font-family: "nimbus-sans-regular";
+	font-size: 10.5pt;
+	opacity: 0.85;
+}
+
+	@media screen and (max-width: 500px) {
+		.choice-name {
+			font-size: 14pt;
+		}
+	}
+
+/* hover: white, blue text, blue outline */
+.choice:hover input:not(:checked) + .choice-body,
+.chip:hover input:not(:checked) + span {
+	background: #fff;
+	box-shadow: inset 0 0 0 2px var(--blue);
+	color: var(--blue);
+	opacity: 1;
+}
+
+/* once something is picked, the other buttons go grey
+   (chips check the whole card, since youth + adult sizes are separate rows) */
+.choice-grid:has(input:checked) .choice input:not(:checked) + .choice-body,
+.order-card:has(.chip input:checked) .chip input:not(:checked) + span {
+	background: var(--border);
+	color: var(--ink);
+}
+
+/* ...and still go white with a blue outline on hover */
+.choice-grid:has(input:checked) .choice:hover input:not(:checked) + .choice-body,
+.order-card:has(.chip input:checked) .chip:hover input:not(:checked) + span {
+	background: #fff;
+	box-shadow: inset 0 0 0 2px var(--blue);
+	color: var(--blue);
+}
+
+/* selected */
+.choice input:checked + .choice-body,
+.chip input:checked + span {
+	background: var(--cyan);
+	box-shadow: none;
+	color: var(--navy);
+}
+
+/* keyboard focus */
+.choice input:focus-visible + .choice-body,
+.chip input:focus-visible + span {
+	outline: 3px solid var(--cyan);
+	outline-offset: 3px;
+}
+
+
+/* ==========================================================
+   4. Student name fields
+   JS hook: .show (order.js)
+   ========================================================== */
+
+.kid-fields {
+	display: none;
+}
+
+	.kid-fields.show {
+		display: block;
+		margin-top: 28px;
+		padding-top: 24px;
+		border-top: 1px dashed var(--border);
+		overflow: auto;
+	}
+
+	.kid-fields-title {
+		margin: 0 0 18px 0;
+		font-family: "nimbus-sans-bold";
+		font-size: 11pt;
+		letter-spacing: 3px;
+		text-transform: uppercase;
+		color: var(--text-soft);
+	}
+
+	.kid-fields .field-left,
+	.kid-fields .field-right {
+		margin-bottom: 0;
+	}
+
+		@media screen and (max-width: 720px) {
+			.kid-fields .field-left {
+				margin-bottom: 20px;
+			}
+		}
+
+
+/* ==========================================================
+   5. Extra rashguards (added by order.js)
+   ========================================================== */
+
+.extra-item .size-group-title:first-of-type {
+	margin-top: 0;
+}
+
+.add-item {
+	margin: 0 0 40px 0;
+}
+
+	.item-count {
+		margin-top: 14px;
+		font-family: "nimbus-sans-regular";
+		font-size: 12pt;
+		color: var(--text-soft);
+		text-align: center;
+	}
+
+/* "Add Another" + "Remove": outlined so they don't compete with Continue to Payment */
+.add-item button,
+.remove-item {
+	width: 100%;
+	padding: 16px 20px 14px;
+	border-radius: 8px;
+	background: #fff;
+	box-shadow: inset 0 0 0 2px var(--blue);
+	color: var(--blue);
+	font-size: 14pt;
+}
+
+	.add-item button:hover,
+	.add-item button:active,
+	.remove-item:hover,
+	.remove-item:active {
+		background: var(--blue);
+		box-shadow: none;
+		color: #fff;
+	}
+
+.remove-wrap {
+	margin-top: 30px;
+}
