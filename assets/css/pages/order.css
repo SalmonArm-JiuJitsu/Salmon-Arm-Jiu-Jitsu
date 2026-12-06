@@ -253,7 +253,7 @@
 		z-index: 1;
 	}
 
-/* the visible button */
+/* the visible button: white with a light outline */
 .choice-body,
 .chip span {
 	display: flex;
@@ -265,9 +265,10 @@
 	padding: 20px 12px 17px;
 	box-sizing: border-box;
 	text-align: center;
-	background: var(--blue);
+	background: #fff;
+	box-shadow: inset 0 0 0 2px var(--border);
 	border-radius: 8px;
-	color: #fff;
+	color: var(--ink);
 	font-family: "nimbus-sans-bold";
 	transition: 0.15s ease-in-out;
 }
@@ -291,7 +292,7 @@
 .choice-sub {
 	font-family: "nimbus-sans-regular";
 	font-size: 10.5pt;
-	opacity: 0.85;
+	opacity: 0.7;
 }
 
 	@media screen and (max-width: 500px) {
@@ -300,37 +301,19 @@
 		}
 	}
 
-/* hover: white, blue text, blue outline */
+/* hover: blue outline and text */
 .choice:hover input:not(:checked) + .choice-body,
 .chip:hover input:not(:checked) + span {
-	background: #fff;
-	box-shadow: inset 0 0 0 2px var(--blue);
-	color: var(--blue);
-	opacity: 1;
-}
-
-/* once something is picked, the other buttons go grey
-   (chips check the whole card, since youth + adult sizes are separate rows) */
-.choice-grid:has(input:checked) .choice input:not(:checked) + .choice-body,
-.order-card:has(.chip input:checked) .chip input:not(:checked) + span {
-	background: var(--border);
-	color: var(--ink);
-}
-
-/* ...and still go white with a blue outline on hover */
-.choice-grid:has(input:checked) .choice:hover input:not(:checked) + .choice-body,
-.order-card:has(.chip input:checked) .chip:hover input:not(:checked) + span {
-	background: #fff;
 	box-shadow: inset 0 0 0 2px var(--blue);
 	color: var(--blue);
 }
 
-/* selected */
+/* selected: solid blue */
 .choice input:checked + .choice-body,
 .chip input:checked + span {
-	background: var(--cyan);
+	background: var(--blue);
 	box-shadow: none;
-	color: var(--navy);
+	color: #fff;
 }
 
 /* keyboard focus */
@@ -388,7 +371,7 @@
 }
 
 .add-item {
-	margin: 0 0 40px 0;
+	margin: 0 0 20px 0;
 }
 
 	.item-count {
@@ -399,17 +382,20 @@
 		text-align: center;
 	}
 
-/* "Add Another" + "Remove": outlined so they don't compete with Continue to Payment */
 .add-item button,
 .remove-item {
 	width: 100%;
 	padding: 16px 20px 14px;
 	border-radius: 8px;
-	background: #fff;
-	box-shadow: inset 0 0 0 2px var(--blue);
+	background: #eaf2ff;
+	box-shadow: inset 0 0 0 3px var(--blue);
 	color: var(--blue);
 	font-size: 14pt;
 }
+
+	.add-item button::before {
+		content: "+ ";
+	}
 
 	.add-item button:hover,
 	.add-item button:active,
