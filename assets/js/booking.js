@@ -276,14 +276,12 @@ function setBookingStep(step) {
 
 // ---------- 5. Booking popup ----------
 
-// TODO: swap for PowerForm later. Using the same endpoint as the contact form for now.
-const BOOKING_ENDPOINT = 'https://formsubmit.co/5706783fd4c76300c52561682502228e';
+// Google Sheet (Apps Script web app).
+// The script saves the row, emails the confirmation, and alerts the owner.
+const SHEET_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzyRUePXuQFNcbpmFwdM5p3SrIy6QIL72y5WOFBnvptg5FCqj2MKfb2zk014GIqC5BBRw/exec';
 
-// Where people land after the FormSubmit captcha (needs a full https:// URL)
-const TRIAL_URL = 'https://salmonarmjiujitsu.ca/trial.html';
-
-// Google Sheet (Apps Script web app)
-const SHEET_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzGxX4lWJe1r8sgzVuwML_K7wnbdtApFHobdWF8wcYGe6FNS3jwsKgOhdqJuGLk8VVGLQ/exec';
+// Where people go after the booking is sent
+const TRIAL_PAGE = 'trial.html';
 
 const ADULT_AGE = 19;
 const MIN_AGE = 6;
@@ -308,12 +306,23 @@ function saveBookingRecap(form) {
 	} catch (e) {}
 }
 
-// Sends a copy of the booking to the Google Sheet and waits (max 4 seconds)
-// so the page doesn't navigate away before the request goes through
+// Sends the booking to the Google Sheet and waits (max 4 seconds)
+// so the page doesn't navigate away before the request goes through.
+// keepalive lets the request finish even if the page changes.
 function sendToSheet(form) {
 	if (!SHEET_ENDPOINT.startsWith('https://')) return Promise.resolve();
+
+	// Bots fill the hidden "website" field. Skip sending for them.
+	const honeypot = form.querySelector('[name="website"]');
+	if (honeypot && honeypot.value) return Promise.resolve();
+
 	const data = new URLSearchParams(new FormData(form));
-	const request = fetch(SHEET_ENDPOINT, { method: 'POST', mode: 'no-cors', body: data }).catch(() => {});
+	const request = fetch(SHEET_ENDPOINT, {
+		method: 'POST',
+		mode: 'no-cors',
+		body: data,
+		keepalive: true
+	}).catch(() => {});
 	const timeout = new Promise(resolve => setTimeout(resolve, 4000));
 	return Promise.race([request, timeout]);
 }
@@ -347,14 +356,14 @@ function cardHead(step, title, subtitle) {
 
 const PHONE_ATTRS = 'inputmode="numeric" maxlength="10" pattern="[0-9]{10}" title="10 digits, numbers only" autocomplete="tel"';
 
-// Hidden inputs that carry the class info with the submission
+// Hidden inputs that carry the class info with the submission,
+// plus a honeypot field that only bots fill in
 const CLASS_HIDDEN = `
 	<input type="hidden" name="class_program" class="js-program">
 	<input type="hidden" name="class_date" class="js-date">
 	<input type="hidden" name="class_time" class="js-time">
-	<input type="hidden" name="_subject" value="New free trial booking">
-	<input type="hidden" name="_next" value="${TRIAL_URL}">
-	<input type="hidden" name="email" class="js-email">`;
+	<input type="text" name="website" tabindex="-1" autocomplete="off"
+		style="position:absolute;left:-9999px;opacity:0" aria-hidden="true">`;
 
 function buildBookingModal() {
 	const overlay = createEl('div', 'booking-overlay');
@@ -410,7 +419,7 @@ function buildBookingModal() {
 				</div>
 
 				<!-- MYSELF (19+) -->
-				<form class="booking-form" data-for="self" method="post" action="${BOOKING_ENDPOINT}" hidden>
+				<form class="booking-form" data-for="self" hidden>
 					<fieldset disabled>
 						<input type="hidden" name="booking_for" value="Myself">
 						${CLASS_HIDDEN}
@@ -432,7 +441,7 @@ function buildBookingModal() {
 				</form>
 
 				<!-- MY CHILD (under 19) -->
-				<form class="booking-form" data-for="child" method="post" action="${BOOKING_ENDPOINT}" hidden>
+				<form class="booking-form" data-for="child" hidden>
 					<fieldset disabled>
 						<input type="hidden" name="booking_for" value="Child">
 						${CLASS_HIDDEN}
@@ -493,7 +502,7 @@ function buildBookingModal() {
 		input.addEventListener('input', () => validateDob(input));
 	});
 
-	// Log each booking to the Google Sheet first, then send to FormSubmit
+	// Send each booking to the Google Sheet, then go to the trial page
 	// (this only runs after the browser's validation passes)
 	overlay.querySelectorAll('.booking-form').forEach(form => {
 		form.addEventListener('submit', async e => {
@@ -502,11 +511,9 @@ function buildBookingModal() {
 			btn.disabled = true;
 			btn.textContent = 'Booking...';
 
-			form.querySelector('.js-email').value = form.querySelector('input[type="email"]').value;
-
 			saveBookingRecap(form);
 			await sendToSheet(form);
-			form.submit();
+			window.location.href = TRIAL_PAGE;
 		});
 	});
 
