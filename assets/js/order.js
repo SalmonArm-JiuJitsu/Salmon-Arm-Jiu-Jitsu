@@ -11,15 +11,10 @@ let itemUid = 1;   // gives every extra rashguard unique radio button names
 
 // ---------- helpers ----------
 
-// Makes a unique ID for each order, e.g. RG-LM3K9XQ2AB7F
-function makeOrderId() {
-    return "RG-" + Date.now().toString(36).toUpperCase() + Math.random().toString(36).slice(2, 6).toUpperCase();
-}
-
 // Show / hide the student name fields inside one card
 function updateWho(card) {
 
-    const kidFields = card.querySelector(".kid-fields");
+    const kidFields = card.querySelector(".sub-fields");
     if (!kidFields) return;
 
     const picked = card.querySelector('input[name^="orderFor"]:checked')?.value;
@@ -33,7 +28,7 @@ function updateWho(card) {
 }
 
 function updateAllWho() {
-    document.querySelectorAll(".order-card").forEach(updateWho);
+    document.querySelectorAll(".form-card").forEach(updateWho);
 }
 
 
@@ -45,11 +40,11 @@ function chip(name, value, label, required) {
 
 function extraItemHtml(n) {
     return `
-        <div class = "order-card-head">
+        <div class = "form-card-head">
             <h2>Rashguard</h2>
         </div>
 
-        <h3 class = "size-group-title"><span>Style</span></h3>
+        <h3 class = "group-title"><span>Style</span></h3>
         <div class = "choice-grid">
             <label class = "choice">
                 <input type = "radio" name = "sleeve-${n}" value = "Short Sleeve" data-role = "sleeve" required>
@@ -61,14 +56,14 @@ function extraItemHtml(n) {
             </label>
         </div>
 
-        <h3 class = "size-group-title"><span>Youth Size</span></h3>
+        <h3 class = "group-title"><span>Youth Size</span></h3>
         <div class = "chip-row">
             ${chip("size-" + n, "Youth Small", "Small", true)}
             ${chip("size-" + n, "Youth Medium", "Med")}
             ${chip("size-" + n, "Youth Large", "Large")}
         </div>
 
-        <h3 class = "size-group-title"><span>Adult Size</span></h3>
+        <h3 class = "group-title"><span>Adult Size</span></h3>
         <div class = "chip-row">
             ${chip("size-" + n, "Adult XS", "XS")}
             ${chip("size-" + n, "Adult Small", "Small")}
@@ -79,7 +74,7 @@ function extraItemHtml(n) {
             ${chip("size-" + n, "Adult 3XL", "3XL")}
         </div>
 
-        <h3 class = "size-group-title"><span>Who Is It For?</span></h3>
+        <h3 class = "group-title"><span>Who Is It For?</span></h3>
         <div class = "choice-grid">
             <label class = "choice">
                 <input type = "radio" name = "orderFor-${n}" value = "self" data-role = "orderFor" required>
@@ -97,8 +92,8 @@ function extraItemHtml(n) {
             </label>
         </div>
 
-        <div class = "kid-fields">
-            <p class = "kid-fields-title">Student's name</p>
+        <div class = "sub-fields">
+            <p class = "group-title group-title--sub">Student's name</p>
             <div class = "field-left">
                 <input type = "text" data-role = "kidFirst" placeholder = "First Name">
             </div>
@@ -122,7 +117,7 @@ function addItem() {
     itemUid++;
 
     const card = document.createElement("div");
-    card.className = "order-card extra-item";
+    card.className = "form-card extra-item";
     card.innerHTML = extraItemHtml(itemUid);
 
     document.getElementById("extraItems").appendChild(card);
@@ -191,47 +186,15 @@ function collectItems() {
     return items;
 }
 
-async function handleRashguardPayment() {
+function handleRashguardPayment() {
 
     const form = document.getElementById("rashguardForm");
 
-    // HTML Validation
-    if (!form.checkValidity()) {
-
-        const firstInvalid = form.querySelector(":invalid");
-
-        if (firstInvalid) {
-            firstInvalid.scrollIntoView({
-                behavior: "smooth",
-                block: "center"
-            });
-        }
-
-        if (typeof form.reportValidity === "function") {
-            form.reportValidity();
-        }
-
-        return;
-    }
-
-    // Phone Validation
-    const phone = document.getElementById("phone");
-
-    if (!/^\d+$/.test(phone.value)) {
-        alert("Please include only numbers.");
-        phone.focus();
-        return;
-    }
-
-    if (phone.value.length !== 10) {
-        alert("Please enter a 10-digit phone number.");
-        phone.focus();
-        return;
-    }
+    if (!checkForm(form)) return;
 
     // Items + payload
     const items = collectItems();
-    const orderId = makeOrderId();
+    const orderId = makeOrderId("RG");
 
     const payload = {
         formType: "rashguard",
@@ -243,32 +206,8 @@ async function handleRashguardPayment() {
         items: items
     };
 
-    // Show loading spinner
-    document.getElementById("loadingOverlay").classList.add("show");
-
-    // Send to Apps Script, which saves the order as Pending
-    // and returns a Square payment link for this exact order
-    try {
-
-        const res = await fetch(SHEETS_URL, {
-            method: "POST",
-            body: JSON.stringify(payload)
-        });
-
-        const out = await res.json();
-
-        if (!out.url) throw new Error(out.error || "No payment link returned");
-
-        window.location.href = out.url;
-
-    }
-    catch (err) {
-        document.getElementById("loadingOverlay").classList.remove("show");
-
-        alert("There was a problem starting your payment. Please try again.");
-        console.error(err);
-
-    }
+    // Apps Script saves the order as Pending and returns a Square link
+    sendToPayment(SHEETS_URL, payload);
 }
 
 
@@ -279,15 +218,14 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("payButton")?.addEventListener("click", handleRashguardPayment);
     document.getElementById("addItemButton")?.addEventListener("click", addItem);
 
-    // Hide the spinner if the person comes back from Square
+    // Restore student fields after coming back from Square
     window.addEventListener("pageshow", () => {
-        document.getElementById("loadingOverlay")?.classList.remove("show");
         updateAllWho();
     });
 
     // Who is it for (rashguard 1)
     document.querySelectorAll('input[name="orderFor"]').forEach(radio => {
-        radio.addEventListener("change", () => updateWho(radio.closest(".order-card")));
+        radio.addEventListener("change", () => updateWho(radio.closest(".form-card")));
     });
 
     updateAllWho();
