@@ -1,0 +1,289 @@
+/* Season registration only */
+
+/* ==========================================================
+   Schedule (info only, not clickable)
+   ========================================================== */
+
+/* one card per person, with a divider between each step */
+.person-section {
+	display: flow-root;
+}
+
+	.person-section .field:last-child,
+	.person-section .help-box {
+		margin-bottom: 0;
+	}
+
+.purchase-form .form-card > h2,
+.person-head + h2 {
+	margin-top: 0;
+}
+
+.person-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	min-height: 58px;
+	margin: -28px -26px 26px;
+	padding: 10px 26px;
+	border-radius: 14px 14px 0 0;
+	background: var(--navy);
+	color: #fff;
+	font-family: "nimbus-sans-bold";
+	font-size: 16pt;
+	overflow-wrap: anywhere;
+}
+
+.person-head .remove-item {
+	flex-shrink: 0;
+	width: auto;
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	margin-left: 12px;
+	padding: 8px 14px;
+	border-radius: 6px;
+	background: #fff;
+	box-shadow: 0 2px 0 var(--sky);
+	color: var(--navy);
+	font-size: 11pt;
+}
+
+	.person-head .remove-item i {
+		padding: 0;
+		color: inherit;
+		font-size: 11pt;
+	}
+
+	.person-head .remove-item:hover,
+	.person-head .remove-item:active {
+		background: #ffe5e5;
+		box-shadow: 0 2px 0 #b42318;
+		color: #b42318;
+	}
+
+@media screen and (max-width: 500px) {
+	.person-head {
+		margin: -22px -16px 22px;
+		padding: 10px 16px;
+	}
+}
+
+.schedule-grid {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: 15px;
+}
+
+.schedule-item {
+	padding: 18px;
+	border-radius: 8px;
+	background: #dbe6fa;
+	font-size: 14pt;
+	font-family: "nimbus-sans-regular";
+}
+
+	.schedule-item:last-child {
+		grid-column: 1 / -1;
+	}
+
+	.schedule-item strong {
+		display: block;
+		margin-bottom: 6px;
+		font-family: "nimbus-sans-bold";
+		font-size: 18pt;
+	}
+
+	.schedule-item small {
+		display: block;
+		margin-top: 3px;
+		color: var(--text-soft);
+	}
+
+@media screen and (max-width: 720px) {
+	.schedule-grid {
+		grid-template-columns: 1fr;
+	}
+}
+
+/* ==========================================================
+   Help box
+   ========================================================== */
+
+.help-box {
+	margin: 20px 0 40px 0;
+}
+
+	.help-box button {
+		position: relative;
+		width: 100%;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		background: #dbe6fa;
+		color: var(--ink);
+		padding: 15px 18px;
+		border: none;
+		border-radius: 8px;
+		cursor: pointer;
+		font-size: 14pt;
+		font-family: "nimbus-sans-bold";
+		outline: 2px solid transparent;
+		outline-offset: -2px;
+		transition: background-color 0.2s ease, outline-color 0.2s ease;
+		z-index: 1;
+	}
+
+		.help-box button:hover,
+		.help-box button:active {
+			background: #fff;
+			outline-color: var(--blue);
+			box-shadow: none;
+			color: var(--ink);
+		}
+
+		.help-box button span {
+			flex: 1;
+			text-align: left;
+			margin-left: 12px;
+			padding-top: 6px;
+			font-size: 12pt;
+		}
+
+			@media screen and (max-width: 700px) {
+				.help-box button span {
+					font-size: 11pt;
+				}
+			}
+
+	.help-content {
+		max-height: 0;
+		overflow: hidden;
+		transition: max-height 0.25s ease, padding 0.25s ease;
+		background: var(--border);
+		border-radius: 0 0 8px 8px;
+		padding: 0 18px;
+		margin-top: -6px;
+	}
+
+		.help-content p {
+			margin: 15px 0;
+			font-family: "Source Sans Pro";
+			font-weight: 600;
+			color: var(--text-soft);
+			font-size: 13pt;
+		}
+
+	.help-box.open .help-content {
+		max-height: 200px;
+		padding: 10px 18px 15px 18px;
+	}
+
+	.help-box.open .arrow {
+		transform: rotate(180deg);
+		transition: transform 0.2s ease;
+	}
+
+/* ==========================================================
+   Season, payment, refunds
+   ========================================================== */
+
+.season-info {
+	display: flex;
+	flex-direction: column;
+	gap: 30px;
+	margin: auto;
+	margin-top: 80px;
+}
+
+.season-card {
+	background: #fff;
+	border-radius: 12px;
+	overflow: hidden;
+	box-shadow: 0 1px 3px rgba(15, 23, 42, 0.18), 0 8px 20px -4px rgba(15, 23, 42, 0.22);
+}
+
+	.season-card-header {
+		display: flex;
+		align-items: center;
+		gap: 14px;
+		padding: 16px 22px;
+		font-family: "nimbus-sans-bold";
+		font-size: 18pt;
+		letter-spacing: 2px;
+		text-transform: uppercase;
+		color: #fff;
+	}
+
+		.season-card-header i {
+			width: auto;
+			height: auto;
+			font-size: 18pt;
+			margin-right: 18px;
+			color: #fff;
+		}
+
+		.season-card-header--blue {
+			background: #2563eb;
+		}
+
+		.season-card-header--green {
+			background: #0d9488;
+		}
+
+		.season-card-header--orange {
+			background: #d97706;
+		}
+
+	.season-card-content {
+		padding: 30px;
+		font-family: "nimbus-sans-regular";
+	}
+
+		/* refunds list */
+		.season-card-content ul {
+			padding: 25px 15px;
+		}
+
+		.season-card-content li {
+			margin: 0 0 14px 0;
+			display: flex;
+			align-items: flex-start;
+			gap: 12px;
+			font-family: "nimbus-sans-bold";
+			font-weight: 600;
+			line-height: 1.5;
+		}
+
+			.season-card-content li::before {
+				content: "\f00d";
+				font-family: "Font Awesome 6 Pro";
+				font-weight: 900;
+				color: #d07706;
+				margin-top: 2px;
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				width: 18px;
+				min-width: 18px;
+				line-height: 1;
+			}
+
+	/* season + payment cards: centered text */
+	.season-details {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 20px;
+		text-align: center;
+		font-size: 14pt;
+	}
+
+		.season-details h3,
+		.season-details p {
+			margin: 0;
+		}
+
+	.season-price {
+		color: #03b647;
+	}
