@@ -180,11 +180,3 @@ document.addEventListener("DOMContentLoaded", () => {
     $("addPerson").addEventListener("click", addPerson);
     $("payButton").addEventListener("click", pay);
 });
-
-// Capitalize the first letter of first and last names only
-document.addEventListener("change", e => {
-    if (e.target.matches('[data-field="firstName"], [data-field="lastName"], #parentFirstName, #parentLastName')) {
-        const name = e.target.value.trim();
-        e.target.value = name.charAt(0).toUpperCase() + name.slice(1);
-    }
-}, true);
