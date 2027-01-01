@@ -21,6 +21,14 @@
 		<link rel = "stylesheet" href = "assets/css/pages/register.css" />
 		<style>
 			/* Ages 6-13 schedule: stacked on mobile, side by side on desktop */
+			/* Birth Date label inside the box */
+			.dob-field { clear: both; }
+			.dob-wrap { position: relative; width: 100%; }
+			.dob-wrap span { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); pointer-events: none; font-family: "nimbus-sans-regular"; font-size: 16pt; letter-spacing: 0.5px; color: #757575; white-space: nowrap; }
+			.dob-field input[type="date"] { -webkit-appearance: none; appearance: none; display: block; box-sizing: border-box; width: 100% !important; max-width: none !important; min-height: 44px; margin: 0 !important; padding-left: 145px !important; text-align: left; }
+			.dob-field input::-webkit-date-and-time-value { text-align: left; }
+			.dob-field input:invalid, .dob-field input:invalid::-webkit-datetime-edit { color: #757575; }
+
 			.kids-grid { display: grid !important; grid-template-columns: 1fr !important; }
 			.kids-grid .schedule-item { grid-column: auto !important; width: auto !important; }
 
@@ -226,9 +234,11 @@
 								<input type = "tel" data-field = "phone" placeholder = "Phone" required>
 							</div>
 
-							<div class = "field">
-								<label>Birth Date</label>
-								<input type = "date" data-field = "dob" aria-label = "Birth Date" required>
+							<div class = "field dob-field">
+								<div class = "dob-wrap">
+									<span>Birth Date</span>
+									<input type = "date" data-field = "dob" aria-label = "Birth Date" required>
+								</div>
 							</div>
 						</div>
 
@@ -266,7 +276,7 @@
 							<h3 class = "group-title"><span>Schedule</span></h3>
 							<div class = "schedule-grid kids-grid">
 								<div class = "schedule-item"><strong>Grappling</strong>5:00 - 6:00 pm<small>Mon - Fri</small></div>
-								<div class = "schedule-item"><strong>Open Mat</strong>10:30 - 11:30 am<small>Sat &amp; Sun - Ages 10+</small></div>
+								<div class = "schedule-item"><strong>Open Mat (Ages 10+)</strong>10:30 - 11:30 am<small>Sat &amp; Sun</small></div>
 							</div>
 						</div>
 
