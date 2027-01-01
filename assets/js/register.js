@@ -40,6 +40,11 @@ function updateCard(card) {
     card.querySelectorAll(".youth-only").forEach(box => show(box, type === "youth"));
     card.querySelector(".person-title").textContent = type === "youth" ? "Child Info" : "Participant Info";
 
+    // Show the schedule for the youth program that's picked
+    card.querySelectorAll("[data-schedule]").forEach(box => {
+        box.hidden = box.dataset.schedule !== picked(card, "classTime");
+    });
+
     const dob = field(card, "dob");
     let error = "";
 
