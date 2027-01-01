@@ -243,24 +243,37 @@
 								<input type = "radio" data-field = "classTime" value = "5" required>
 								<span class = "choice-body">
 									<span class = "choice-name">Ages 6-13</span>
-									<span class = "choice-sub">5:00 - 6:00 pm</span>
-									<span class = "choice-sub">Mon - Fri</span>
 								</span>
 							</label>
 							<label class = "choice">
 								<input type = "radio" data-field = "classTime" value = "6">
 								<span class = "choice-body">
 									<span class = "choice-name">Ages 14+</span>
-									<span class = "choice-sub">6:00 - 7:15 pm</span>
-									<span class = "choice-sub">Mon - Fri</span>
 								</span>
 							</label>
+						</div>
+
+						<div data-schedule = "5" hidden>
+							<h3 class = "group-title"><span>Schedule</span></h3>
+							<div class = "schedule-grid" style = "display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));">
+								<div class = "schedule-item" style = "grid-column: auto !important; width: auto !important;"><strong>Grappling</strong>5:00 - 6:00 pm<small>Mon - Fri</small></div>
+								<div class = "schedule-item" style = "grid-column: auto !important; width: auto !important;"><strong>Open Mat</strong>10:30 - 11:30 am<small>Sat &amp; Sun - Ages 10+</small></div>
+							</div>
+						</div>
+
+						<div data-schedule = "6" hidden>
+							<h3 class = "group-title"><span>Schedule</span></h3>
+							<div class = "schedule-grid">
+								<div class = "schedule-item"><strong>Grappling</strong>6:00 - 7:15 pm<small>Mon - Fri</small></div>
+								<div class = "schedule-item"><strong>MMA</strong>7:15 - 8:15 pm<small>Mon - Fri</small></div>
+								<div class = "schedule-item"><strong>Open Mat</strong>10:30 - 11:30 am<small>Sat &amp; Sun</small></div>
+							</div>
 						</div>
 
 						<div class = "help-box">
 							<button type = "button" class = "help-toggle">
 								<i class = "fa-solid fa-circle-info"></i>
-								<span>Not sure what to choose?</span>
+								<span>Not sure which program to choose?</span>
 								<i class = "fa-solid fa-chevron-down arrow"></i>
 							</button>
 
