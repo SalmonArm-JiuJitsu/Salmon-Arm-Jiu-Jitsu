@@ -19,6 +19,15 @@
 		<link rel = "stylesheet" href = "assets/css/style.css" />
 		<link rel = "stylesheet" href = "assets/css/pages/form.css" />
 		<link rel = "stylesheet" href = "assets/css/pages/register.css" />
+		<style>
+			/* Ages 6-13 schedule: stacked on mobile, side by side on desktop */
+			.kids-grid { display: grid !important; grid-template-columns: 1fr !important; }
+			.kids-grid .schedule-item { grid-column: auto !important; width: auto !important; }
+
+			@media (min-width: 601px) {
+				.kids-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+			}
+		</style>
 	</head>
 
 	<body style = "visibility: hidden;">
@@ -255,9 +264,9 @@
 
 						<div data-schedule = "5" hidden>
 							<h3 class = "group-title"><span>Schedule</span></h3>
-							<div class = "schedule-grid" style = "display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));">
-								<div class = "schedule-item" style = "grid-column: auto !important; width: auto !important;"><strong>Grappling</strong>5:00 - 6:00 pm<small>Mon - Fri</small></div>
-								<div class = "schedule-item" style = "grid-column: auto !important; width: auto !important;"><strong>Open Mat</strong>10:30 - 11:30 am<small>Sat &amp; Sun - Ages 10+</small></div>
+							<div class = "schedule-grid kids-grid">
+								<div class = "schedule-item"><strong>Grappling</strong>5:00 - 6:00 pm<small>Mon - Fri</small></div>
+								<div class = "schedule-item"><strong>Open Mat</strong>10:30 - 11:30 am<small>Sat &amp; Sun - Ages 10+</small></div>
 							</div>
 						</div>
 
