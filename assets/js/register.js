@@ -46,6 +46,7 @@ function updateCard(card) {
     });
 
     const dob = field(card, "dob");
+    dob.classList.toggle("empty", !dob.value);   // lets mobile hide the date format
     let error = "";
 
     if (dob.value && type) {
