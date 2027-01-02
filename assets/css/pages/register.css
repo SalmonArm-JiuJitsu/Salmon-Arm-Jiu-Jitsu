@@ -287,3 +287,31 @@
 	.season-price {
 		color: #03b647;
 	}
+
+/* ==========================================================
+   Register page adjustments
+   ========================================================== */
+
+/* Ages 6-13 schedule: stacked on mobile, side by side on desktop */
+/* Same gap between all fields as between first and last name */
+.form .form-card .field:not(:last-child) { margin-bottom: 30px; }
+
+/* Birth Date label inside the box */
+.dob-field { clear: both; }
+.dob-wrap { position: relative; width: 100%; }
+.dob-wrap span { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); pointer-events: none; font-family: "nimbus-sans-regular"; font-size: 16pt; letter-spacing: 0.5px; color: #757575; white-space: nowrap; }
+.dob-field input[type="date"] { -webkit-appearance: none; appearance: none; display: block; box-sizing: border-box; width: 100% !important; max-width: none !important; min-height: 44px; margin: 0 !important; padding-left: 145px !important; text-align: left; }
+.dob-field input::-webkit-date-and-time-value { text-align: left; }
+.dob-field input:invalid, .dob-field input:invalid::-webkit-datetime-edit { color: #757575; }
+
+/* Mobile: hide yyyy-mm-dd until a date is picked */
+@media (max-width: 600px) {
+	.dob-field input.empty:not(:focus), .dob-field input.empty:not(:focus)::-webkit-datetime-edit { color: transparent; }
+}
+
+.kids-grid { display: grid !important; grid-template-columns: 1fr !important; }
+.kids-grid .schedule-item { grid-column: auto !important; width: auto !important; }
+
+@media (min-width: 601px) {
+	.kids-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
